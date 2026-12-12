@@ -7,152 +7,137 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Oswald:wght@300;400;600;700&family=Roboto+Condensed:wght@300;400;700&display=swap">
 <style>
-/* ── Tokens — dark nautical, single-theme dark ── */
-:root {
-  --bg: #07080f;
-  --surf: #0d0f1c;
-  --surf2: #121523;
-  --bd: #1e2235;
-  --text: #edeeff;
-  --mut: #5c6180;
-  --dim: #2a2d44;
-  color-scheme: dark;
-
-  --gold: #d49030;
-  --gold-l: #f0b040;
-  --gold-bg: rgba(212,144,48,.1);
-  --gold-bd: rgba(212,144,48,.28);
-
-  --teal: #1db8aa;
-  --teal-l: #2ed4c4;
-  --teal-bg: rgba(29,184,170,.1);
-  --teal-bd: rgba(29,184,170,.28);
+:root{
+  --bg:#07080f;--surf:#0d0f1c;--surf2:#121523;--bd:#1e2235;
+  --text:#edeeff;--mut:#5c6180;--dim:#2a2d44;
+  color-scheme:dark;
+  --gold:#d49030;--gold-l:#f0b040;--gold-bg:rgba(212,144,48,.1);--gold-bd:rgba(212,144,48,.28);
+  --teal:#1db8aa;--teal-l:#2ed4c4;--teal-bg:rgba(29,184,170,.1);--teal-bd:rgba(29,184,170,.28);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 button{cursor:pointer;font-family:inherit}
-html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Roboto Condensed',sans-serif;overflow-x:hidden}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Roboto Condensed','Arial Narrow',system-ui,sans-serif;overflow-x:hidden}
 
 /* ── HEADER ── */
-.hdr{
-  text-align:center;
-  padding:calc(env(safe-area-inset-top,0px) + 32px) max(16px,env(safe-area-inset-right,0px)) 22px max(16px,env(safe-area-inset-left,0px));
-  background:linear-gradient(180deg,rgba(212,144,48,.07) 0%,transparent 100%);
-  position:relative;overflow:hidden;
-}
-.hdr::before{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(212,144,48,.08) 0%,transparent 70%);
-  pointer-events:none;
-}
-.hdr-title{
-  font-family:'Cinzel',serif;font-weight:900;
-  font-size:clamp(44px,13vw,100px);letter-spacing:4px;line-height:1;
-  color:var(--gold);
-  text-shadow:0 0 60px rgba(212,144,48,.5),0 0 120px rgba(212,144,48,.2);
-  position:relative;
-}
-.hdr-bzh{font-family:'Oswald',sans-serif;font-size:clamp(10px,2.5vw,14px);letter-spacing:6px;text-transform:uppercase;color:var(--teal);margin-top:4px}
-.hdr-meta{display:flex;justify-content:center;align-items:center;gap:0;margin-top:14px;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--mut);flex-wrap:wrap}
+.hdr{text-align:center;padding:calc(env(safe-area-inset-top,0px) + 32px) 16px 22px;background:linear-gradient(180deg,rgba(212,144,48,.07) 0%,transparent 100%);position:relative;overflow:hidden}
+.hdr::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(212,144,48,.08),transparent 70%);pointer-events:none}
+.hdr-title{font-family:'Cinzel',Georgia,serif;font-weight:900;font-size:clamp(44px,13vw,100px);letter-spacing:4px;line-height:1;color:var(--gold);text-shadow:0 0 60px rgba(212,144,48,.5),0 0 120px rgba(212,144,48,.2);position:relative}
+.hdr-bzh{font-family:'Oswald','Arial Narrow',sans-serif;font-size:clamp(10px,2.5vw,14px);letter-spacing:6px;text-transform:uppercase;color:var(--teal);margin-top:4px}
+.hdr-meta{display:flex;justify-content:center;align-items:center;gap:0;margin-top:14px;font-family:'Oswald','Arial Narrow',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--mut);flex-wrap:wrap}
 .sep{margin:0 10px;opacity:.4}
 
 /* ── NAV ── */
 .nav{display:flex;background:var(--surf);border-bottom:1px solid var(--bd);position:sticky;top:env(safe-area-inset-top,0px);z-index:50}
 .nav::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surf)}
-.nav-btn{flex:1;padding:14px 10px;background:none;border:none;border-bottom:2px solid transparent;color:var(--mut);font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;transition:color .15s,border-color .15s;display:flex;align-items:center;justify-content:center;gap:7px}
+.nav-btn{flex:1;padding:14px 8px;background:none;border:none;border-bottom:2px solid transparent;color:var(--mut);font-family:'Oswald','Arial Narrow',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;transition:color .15s,border-color .15s;display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px}
 .nav-btn.active{color:var(--gold);border-bottom-color:var(--gold)}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
 .live-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#e04040;animation:blink 1.8s infinite;flex-shrink:0}
 
+/* ── FILTER CHIPS ── */
+.filter-bar{display:flex;gap:7px;padding:10px 16px;overflow-x:auto;scrollbar-width:none;background:var(--bg);border-bottom:1px solid var(--bd);position:sticky;top:calc(env(safe-area-inset-top,0px) + 49px);z-index:40;-webkit-overflow-scrolling:touch}
+.filter-bar::-webkit-scrollbar{display:none}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:14px;border:1px solid var(--bd);background:var(--surf);color:var(--mut);font-family:'Oswald','Arial Narrow',sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:all .15s;min-height:30px;flex-shrink:0}
+.chip:hover{border-color:var(--gold);color:var(--text)}
+.chip.active{background:rgba(212,144,48,.14);border-color:var(--gold);color:var(--gold-l)}
+.chip-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+
 /* ── SCREENS ── */
-.screen{display:none;max-width:720px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right,0px)) 100px max(16px,env(safe-area-inset-left,0px))}
+.screen{display:none;max-width:720px;margin:0 auto;padding:14px 12px 100px}
 .screen.active{display:block}
 
 /* ── LEGEND ── */
-.legend{display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap}
-.leg{display:flex;align-items:center;gap:7px;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:1px;color:var(--mut)}
+.legend{display:flex;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.leg{display:flex;align-items:center;gap:7px;font-family:'Oswald','Arial Narrow',sans-serif;font-size:11px;letter-spacing:1px;color:var(--mut)}
 .leg-bar{width:14px;height:3px;border-radius:2px}
 
-/* ── RO TABLE ── */
-.ro-tbl{width:100%;border-collapse:collapse;font-size:13px}
-.ro-tbl th{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:10px;color:var(--mut);background:var(--surf);border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
-.ro-tbl td{padding:10px;border-bottom:1px solid var(--bd);vertical-align:middle}
-.ro-tbl .principale td:first-child{border-left:3px solid var(--gold)}
-.ro-tbl .pirate td:first-child{border-left:3px solid var(--teal)}
-.ro-tbl tr:hover td{background:rgba(255,255,255,.016)}
-.ro-tbl tr.past td{opacity:.35}
-.ro-tbl tr.now-row td{background:rgba(212,144,48,.04)}
-.ro-time{font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;letter-spacing:1px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.principale .ro-time{color:var(--gold)}
-.pirate .ro-time{color:var(--teal)}
-.ro-fin{font-size:11px;color:var(--mut);display:block;margin-top:1px}
-.ro-name{font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;letter-spacing:.3px}
-.now-badge{display:inline-block;font-family:'Oswald',sans-serif;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:1px 5px;border-radius:2px;background:rgba(224,64,64,.15);color:#e04040;border:1px solid rgba(224,64,64,.3);margin-left:6px;vertical-align:middle}
-.ro-note{font-size:11px;color:var(--mut);margin-top:2px;font-style:italic;line-height:1.4}
-.ro-sty{font-size:12px;color:var(--mut)}
-
-/* ── PILL ── */
-.pill{display:inline-block;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border-radius:2px;white-space:nowrap}
+/* ── ARTIST CARDS ── */
+.art-card{display:flex;gap:0;background:var(--surf);border:1px solid var(--bd);border-radius:4px;margin-bottom:9px;overflow:hidden;transition:border-color .15s}
+.art-card.past{opacity:.38}
+.art-card.now-card-state{border-color:rgba(212,144,48,.35);background:rgba(212,144,48,.03)}
+.art-card.hidden-filter{display:none}
+.card-stripe{width:3px;flex-shrink:0}
+.principale .card-stripe{background:linear-gradient(180deg,var(--gold),var(--gold-l))}
+.pirate .card-stripe{background:linear-gradient(180deg,var(--teal),var(--teal-l))}
+.card-body{flex:1;min-width:0;padding:12px 12px 0}
+.card-top{display:flex;gap:10px;align-items:flex-start}
+.card-time{flex-shrink:0;text-align:center;min-width:50px}
+.card-debut{display:block;font-family:'Oswald','Arial Narrow',sans-serif;font-size:16px;font-weight:600;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.principale .card-debut{color:var(--gold)}
+.pirate .card-debut{color:var(--teal)}
+.card-fin{display:block;font-size:11px;color:var(--mut);margin-top:1px;font-variant-numeric:tabular-nums}
+.card-info{flex:1;min-width:0}
+.card-nom{font-family:'Oswald','Arial Narrow',sans-serif;font-size:15px;font-weight:600;letter-spacing:.3px;line-height:1.3}
+.now-badge{display:inline-block;font-family:'Oswald','Arial Narrow',sans-serif;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:1px 5px;border-radius:2px;background:rgba(224,64,64,.15);color:#e04040;border:1px solid rgba(224,64,64,.3);margin-left:6px;vertical-align:middle}
+.card-genres{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.g-badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:3px;border:1px solid;font-family:'Oswald','Arial Narrow',sans-serif;font-size:10px;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
+.format-tag{display:inline-flex;align-items:center;padding:2px 7px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--mut);border:1px solid var(--dim);font-family:'Oswald','Arial Narrow',sans-serif;font-size:10px;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
+.card-note{font-size:11px;color:var(--mut);margin-top:4px;font-style:italic;line-height:1.4}
+.card-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;padding-top:1px}
+.pill{display:inline-block;font-family:'Oswald','Arial Narrow',sans-serif;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;border-radius:2px;white-space:nowrap}
 .pill.principale{background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-bd)}
 .pill.pirate{background:var(--teal-bg);color:var(--teal);border:1px solid var(--teal-bd)}
-
-/* ── FAV BTN ── */
-.fav-btn{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:2px 8px;border-radius:10px;border:1px solid rgba(212,144,48,.2);background:transparent;color:rgba(212,144,48,.35);font-size:10px;letter-spacing:.5px;font-family:'Oswald',sans-serif;transition:all .18s}
+.fav-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:10px;border:1px solid rgba(212,144,48,.2);background:transparent;color:rgba(212,144,48,.35);font-size:10px;letter-spacing:.5px;font-family:'Oswald','Arial Narrow',sans-serif;transition:all .18s;min-height:28px}
 .fav-btn:hover{border-color:rgba(212,144,48,.55);color:rgba(212,144,48,.8);background:rgba(212,144,48,.06)}
 .fav-btn.active{border-color:var(--gold);color:var(--gold-l);background:rgba(212,144,48,.18);box-shadow:0 0 10px rgba(212,144,48,.2)}
 
-/* ── ACCORDION ── */
-.ro-tbl tr.expandable{cursor:pointer}
-.expand-arrow{font-size:11px;color:var(--mut);margin-left:5px;vertical-align:middle;display:inline-block;transition:transform .15s}
-.ro-tbl tr.expandable.open .expand-arrow{transform:rotate(180deg)}
-.ro-detail-row{display:none}
-.ro-detail-row.open{display:table-row}
-.ro-detail-cell{padding:0!important;border-bottom:1px solid var(--bd)!important}
-.ro-detail-item{display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(7,8,15,.5);border-top:1px solid var(--dim)}
-.ro-detail-time{font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;letter-spacing:1px;min-width:46px;font-variant-numeric:tabular-nums}
-.ro-detail-item.principale .ro-detail-time{color:var(--gold)}
-.ro-detail-item.pirate .ro-detail-time{color:var(--teal)}
-.ro-detail-fin{font-size:11px;color:var(--mut);min-width:46px}
-.ro-detail-name{flex:1;font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;letter-spacing:.3px;min-width:0}
-.ro-detail-note{display:block;font-size:10px;color:var(--mut);font-style:italic;font-weight:400;margin-top:1px}
+/* ── CONC EXPANDER ── */
+.card-expand{width:100%;padding:8px 0 11px;background:none;border:none;color:var(--mut);font-family:'Oswald','Arial Narrow',sans-serif;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;display:flex;align-items:center;gap:6px;margin-top:6px;cursor:pointer;transition:color .15s;min-height:34px}
+.card-expand:hover{color:var(--text)}
+.expand-arrow{font-size:11px;display:inline-block;transition:transform .15s}
+.card-expand.open .expand-arrow{transform:rotate(180deg)}
+.conc-panel{display:none;border-top:1px solid var(--dim);padding-bottom:4px}
+.conc-panel.open{display:block}
+.conc-item{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(30,34,53,.5)}
+.conc-item:last-child{border-bottom:none}
+.conc-time{font-family:'Oswald','Arial Narrow',sans-serif;font-size:13px;font-weight:600;letter-spacing:1px;min-width:48px;font-variant-numeric:tabular-nums;flex-shrink:0}
+.principale .conc-time{color:var(--gold)}
+.pirate .conc-time{color:var(--teal)}
+.conc-info{flex:1;min-width:0}
+.conc-nom{font-family:'Oswald','Arial Narrow',sans-serif;font-size:12px;font-weight:600;letter-spacing:.3px}
+.conc-genres{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
+.conc-overlap{font-size:10px;color:var(--mut);margin-left:auto;text-align:right;flex-shrink:0;white-space:nowrap;padding-left:6px}
 
 /* ── LIVE ── */
-.live-sec{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--mut);margin:24px 0 12px;display:flex;align-items:center;gap:10px}
+.live-stage-sec{margin-bottom:28px}
+.live-stage-hdr{font-family:'Oswald','Arial Narrow',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.live-stage-hdr::after{content:'';flex:1;height:1px;background:var(--bd)}
+.principale-hdr{color:var(--gold)}
+.pirate-hdr{color:var(--teal)}
+.live-sec{font-family:'Oswald','Arial Narrow',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--mut);margin:0 0 10px;display:flex;align-items:center;gap:8px}
 .live-sec::after{content:'';flex:1;height:1px;background:var(--bd)}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(224,64,64,.5)}50%{box-shadow:0 0 0 7px rgba(224,64,64,0)}}
 .pulse-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e04040;animation:pulse 2s infinite;flex-shrink:0}
-
-/* NOW CARD */
-.now-card{background:var(--surf2);border:1px solid var(--bd);border-radius:4px;padding:18px 20px;margin-bottom:12px;position:relative;overflow:hidden}
-.now-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
-.now-card.principale::before{background:linear-gradient(90deg,var(--gold),var(--gold-l))}
-.now-card.pirate::before{background:linear-gradient(90deg,var(--teal),var(--teal-l))}
-.now-stage{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
-.now-card.principale .now-stage{color:var(--gold)}
-.now-card.pirate .now-stage{color:var(--teal)}
-.now-artist{font-family:'Cinzel',serif;font-size:clamp(16px,4.5vw,28px);font-weight:700;color:var(--text);line-height:1.15;margin-bottom:3px;text-wrap:balance}
-.now-meta{font-size:13px;color:var(--mut);margin-bottom:12px}
-.now-note{font-size:11px;color:var(--mut);font-style:italic;margin-bottom:10px}
+.live-now-card{background:var(--surf2);border:1px solid var(--bd);border-radius:4px;padding:16px 18px;margin-bottom:10px;position:relative;overflow:hidden}
+.live-now-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.live-now-card.principale::before{background:linear-gradient(90deg,var(--gold),var(--gold-l))}
+.live-now-card.pirate::before{background:linear-gradient(90deg,var(--teal),var(--teal-l))}
+.live-artist{font-family:'Cinzel',Georgia,serif;font-size:clamp(15px,4vw,24px);font-weight:700;color:var(--text);line-height:1.2;margin-bottom:4px}
+.live-meta{font-size:12px;color:var(--mut);margin-bottom:8px}
+.live-genres{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.live-note{font-size:11px;color:var(--mut);font-style:italic;margin-bottom:8px}
 .prog{height:3px;background:var(--bd);border-radius:2px;overflow:hidden}
 .prog-fill{height:100%;border-radius:2px;transition:width .5s linear}
 .principale .prog-fill{background:linear-gradient(90deg,var(--gold),var(--gold-l))}
 .pirate .prog-fill{background:linear-gradient(90deg,var(--teal),var(--teal-l))}
-.prog-rem{font-size:11px;color:var(--mut);margin-top:5px;text-align:right;font-family:'Oswald',sans-serif;letter-spacing:.5px;font-variant-numeric:tabular-nums}
-
-/* NEXT CARDS */
-.next-card{display:flex;align-items:center;gap:14px;padding:12px 14px;background:var(--surf);border:1px solid var(--bd);border-radius:4px;margin-bottom:8px}
-.next-time{font-family:'Oswald',sans-serif;font-size:20px;font-weight:600;letter-spacing:1px;min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+.prog-rem{font-size:11px;color:var(--mut);margin-top:4px;text-align:right;font-family:'Oswald','Arial Narrow',sans-serif;letter-spacing:.5px;font-variant-numeric:tabular-nums}
+.next-card{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--surf);border:1px solid var(--bd);border-radius:4px;margin-bottom:7px}
+.next-time{font-family:'Oswald','Arial Narrow',sans-serif;font-size:18px;font-weight:600;letter-spacing:1px;min-width:50px;text-align:center;font-variant-numeric:tabular-nums;flex-shrink:0}
 .next-card.principale .next-time{color:var(--gold)}
 .next-card.pirate .next-time{color:var(--teal)}
 .next-info{flex:1;min-width:0}
-.next-name{font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.next-sub{font-size:12px;color:var(--mut);margin-top:2px}
-.next-wait{font-family:'Oswald',sans-serif;font-size:11px;color:var(--mut);background:var(--surf2);border:1px solid var(--bd);border-radius:10px;padding:2px 8px;white-space:nowrap;letter-spacing:.5px}
+.next-nom{font-family:'Oswald','Arial Narrow',sans-serif;font-size:14px;font-weight:600;letter-spacing:.3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.next-sub{font-size:11px;color:var(--mut);margin-top:2px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.next-wait{font-family:'Oswald','Arial Narrow',sans-serif;font-size:11px;color:var(--mut);background:var(--surf2);border:1px solid var(--bd);border-radius:10px;padding:2px 8px;white-space:nowrap;letter-spacing:.5px;flex-shrink:0}
+.pause-block{text-align:center;padding:20px;color:var(--mut);font-family:'Oswald','Arial Narrow',sans-serif;font-size:12px;letter-spacing:1px;border:1px dashed var(--dim);border-radius:4px;margin-bottom:10px}
+.state-msg{text-align:center;padding:60px 20px;color:var(--mut);font-family:'Oswald','Arial Narrow',sans-serif;letter-spacing:1px;font-size:14px;line-height:1.6}
+.state-msg strong{display:block;font-family:'Cinzel',Georgia,serif;font-size:22px;color:var(--gold);letter-spacing:2px;margin-bottom:10px}
 
-/* STATES */
-.state-msg{text-align:center;padding:60px 20px;color:var(--mut);font-family:'Oswald',sans-serif;letter-spacing:1px;font-size:14px;line-height:1.6}
-.state-msg strong{display:block;font-family:'Cinzel',serif;font-size:22px;color:var(--gold);letter-spacing:2px;margin-bottom:10px}
-
-@media(max-width:460px){.ro-sty{display:none}}
+/* ── FAVS SCREEN ── */
+.favs-empty{text-align:center;padding:60px 20px;color:var(--mut);font-family:'Oswald','Arial Narrow',sans-serif;font-size:13px;letter-spacing:1px;line-height:1.7}
+.favs-empty strong{display:block;font-size:18px;color:var(--gold);margin-bottom:10px}
+.conflict-warn{display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(224,64,64,.07);border:1px solid rgba(224,64,64,.22);border-radius:4px;margin-bottom:14px;font-size:12px;color:#e88;line-height:1.4}
+.conflict-warn::before{content:'⚠';font-size:16px;flex-shrink:0}
 </style>
 </head>
 <body>
@@ -161,10 +146,8 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Roboto
   <div class="hdr-title">Illusion</div>
   <div class="hdr-bzh">BZH Édition</div>
   <div class="hdr-meta">
-    <span>12.12.26</span>
-    <span class="sep">·</span>
-    <span>Parc des Expositions</span>
-    <span class="sep">·</span>
+    <span>12.12.26</span><span class="sep">·</span>
+    <span>Parc des Expositions</span><span class="sep">·</span>
     <span>Lorient</span>
   </div>
 </header>
@@ -172,68 +155,98 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Roboto
 <nav class="nav">
   <button class="nav-btn active" id="btn-ro" onclick="showScreen('ro')">Programme</button>
   <button class="nav-btn" id="btn-live" onclick="showScreen('live')"><span class="live-dot"></span>En Direct</button>
+  <button class="nav-btn" id="btn-favs" onclick="showScreen('favs')">★ Favoris</button>
 </nav>
+
+<div id="filter-bar" class="filter-bar"></div>
 
 <div id="screen-ro" class="screen active">
   <div class="legend">
     <div class="leg"><div class="leg-bar" style="background:var(--gold)"></div>Scène Principale</div>
     <div class="leg"><div class="leg-bar" style="background:var(--teal)"></div>The Pirate Bay</div>
   </div>
-  <table class="ro-tbl">
-    <colgroup>
-      <col style="width:17%">
-      <col style="width:38%">
-      <col style="width:21%">
-      <col style="width:24%">
-    </colgroup>
-    <thead>
-      <tr>
-        <th>Heure</th>
-        <th>Artiste</th>
-        <th>Scène</th>
-        <th class="ro-sty">Style</th>
-      </tr>
-    </thead>
-    <tbody id="ro-body"></tbody>
-  </table>
+  <div id="ro-cards"></div>
 </div>
 
 <div id="screen-live" class="screen">
   <div id="live-content"></div>
 </div>
 
+<div id="screen-favs" class="screen">
+  <div id="favs-content"></div>
+</div>
+
 <script>
 const ROLLOVER = 8 * 60;
+const PARIS_OFFSET_MIN = 60;
+const EVT_START_UTC = new Date('2026-12-12T18:00:00Z');
+const EVT_END_UTC   = new Date('2026-12-13T03:00:00Z');
 
 const ARTISTS = [
-  // Scène Principale
-  { nom: "TIT MEL vs FLO T'LESCOP", scene: 'principale', debut: '19h00', fin: '20h00', style: 'Rap' },
-  { nom: 'DEMI-SEL',                  scene: 'principale', debut: '20h00', fin: '21h00', style: 'Rap' },
-  { nom: 'SKONE',                     scene: 'principale', debut: '21h00', fin: '22h00', style: 'Rap' },
-  { nom: 'ENNEMI feat. SETH GUEKO',   scene: 'principale', debut: '22h00', fin: '23h00', style: 'Rap' },
-  { nom: 'MAJES',                     scene: 'principale', debut: '23h00', fin: '00h00', style: 'Rap' },
-  { nom: 'RUSSIAN VILLAGE BOYS',      scene: 'principale', debut: '00h00', fin: '01h00', style: 'Electronic' },
-  { nom: "VORTEK'S vs SAMUEL MORIERO", scene: 'principale', debut: '01h00', fin: '02h00', style: 'Tekno' },
-  { nom: 'LE BASK vs RADIUM vs MAISSOUILLE', scene: 'principale', debut: '02h00', fin: '03h00', style: 'Tekno' },
-  { nom: 'YOSHIKO vs LEKKERFACES',    scene: 'principale', debut: '03h00', fin: '04h00', style: 'Hard' },
-  // The Pirate Bay
-  { nom: 'SAPHIRE LE FLEUR',          scene: 'pirate', debut: '20h45', fin: '21h45', style: 'Rap' },
-  { nom: 'DAWN TO DUSK',              scene: 'pirate', debut: '21h45', fin: '01h45', style: 'DJ Set / Battle',
-    note: "AKA : ACIDPACH vs IND vs L’ART CÈNE vs LOKO vs SIX OU SEPT" },
-  { nom: 'AMYGDALA',                  scene: 'pirate', debut: '01h45', fin: '02h45', style: 'Hard Tekno' },
-  { nom: 'INSANE TEKNOLOGY',          scene: 'pirate', debut: '02h45', fin: '04h00', style: 'Hard Tekno' },
+  { nom: "TIT MEL vs FLO T'LESCOP",          scene:'principale', debut:'19h00', fin:'20h00', styles:['Hard Techno','Hardcore'],                   format:'Battle' },
+  { nom: 'DEMI-SEL',                           scene:'principale', debut:'20h00', fin:'21h00', styles:['Techno bretonne','Trance','Fest-noz'] },
+  { nom: 'SKONE',                              scene:'principale', debut:'21h00', fin:'22h00', styles:['Acidcore','Outre-Acid','Tekno'] },
+  { nom: 'ENNEMI feat. SETH GUEKO',            scene:'principale', debut:'22h00', fin:'23h00', styles:['Rap','Hard Techno'] },
+  { nom: 'MAJES',                              scene:'principale', debut:'23h00', fin:'00h00', styles:['Hard Techno','Trance'] },
+  { nom: 'RUSSIAN VILLAGE BOYS',              scene:'principale', debut:'00h00', fin:'01h00', styles:['Hardbass','Gabber','Jumpstyle'] },
+  { nom: "VORTEK'S vs SAMUEL MORIERO",        scene:'principale', debut:'01h00', fin:'02h00', styles:['Hard Techno','Hardtek','Tribe'],             format:'Battle' },
+  { nom: 'LE BASK vs RADIUM vs MAISSOUILLE', scene:'principale', debut:'02h00', fin:'03h00', styles:['Frenchcore','Hardcore'],                    format:'Battle' },
+  { nom: 'YOSHIKO vs LEKKERFACES',            scene:'principale', debut:'03h00', fin:'04h00', styles:['Uptempo','Hardcore'],                       format:'Battle' },
+  { nom: 'SAPHIRE LE FLEUR',                  scene:'pirate',     debut:'20h45', fin:'21h45', styles:['Acidcore','Acid Tekno'] },
+  { nom: 'DAWN TO DUSK',                      scene:'pirate',     debut:'21h45', fin:'01h45', styles:['Acidcore','Mentalkore','Tekno'],             format:'DJ Set / Battle',
+    note: "AKA : ACIDPACH vs IND vs L’ART CÈNE vs LOKO vs SIX OU SEPT" },
+  { nom: 'AMYGDALA',                          scene:'pirate',     debut:'01h45', fin:'02h45', styles:['Acid Tekno','Tribe'] },
+  { nom: 'INSANE TEKNOLOGY',                  scene:'pirate',     debut:'02h45', fin:'04h00', styles:['Tribe','Hardtek'] },
 ];
+
+const GENRE_COLOR = {
+  'Hard Techno':     '#FB7185',
+  'Acidcore':        '#4ADE80',
+  'Acid Tekno':      '#4ADE80',
+  'Outre-Acid':      '#4ADE80',
+  'Tribe':           '#C084FC',
+  'Hardtek':         '#C084FC',
+  'Tekno':           '#C084FC',
+  'Mentalkore':      '#C084FC',
+  'Frenchcore':      '#F97316',
+  'Hardcore':        '#EF4444',
+  'Uptempo':         '#EF4444',
+  'Hardbass':        '#FACC15',
+  'Gabber':          '#FACC15',
+  'Jumpstyle':       '#FACC15',
+  'Trance':          '#22D3EE',
+  'Rap':             '#60A5FA',
+  'Techno bretonne': '#14B8A6',
+  'Fest-noz':        '#14B8A6',
+};
 
 function toMin(s) { const m = s.match(/(\d+)[h:](\d+)/); return m ? +m[1]*60 + +m[2] : null; }
 function norm(m) { return m < ROLLOVER ? m + 1440 : m; }
-function nowN() { const d = new Date(); return norm(d.getHours()*60 + d.getMinutes()); }
-function fmtMin(m) {
-  if (m <= 0) return '0 min';
-  return m < 60 ? m + ' min' : Math.floor(m/60) + 'h' + String(m%60).padStart(2,'0');
+function nowParisMin() {
+  const n = new Date();
+  return (n.getUTCHours() * 60 + n.getUTCMinutes() + PARIS_OFFSET_MIN) % 1440;
 }
-function fmtWait(m) {
-  return m < 60 ? 'dans ' + m + ' min' : 'dans ' + Math.floor(m/60) + 'h' + String(m%60).padStart(2,'0');
+function nowN() { return norm(nowParisMin()); }
+function eventStatus() {
+  const n = new Date();
+  if (n < EVT_START_UTC) return 'before';
+  if (n >= EVT_END_UTC) return 'after';
+  return 'during';
 }
+function fmtMin(m) { if (m <= 0) return '0 min'; return m < 60 ? m + ' min' : Math.floor(m/60) + 'h' + String(m%60).padStart(2,'0'); }
+function fmtWait(m) { return m < 60 ? 'dans ' + m + ' min' : 'dans ' + Math.floor(m/60) + 'h' + String(m%60).padStart(2,'0'); }
+
+function genreBadgeHTML(g, small) {
+  const c = GENRE_COLOR[g] || '#8899aa';
+  const bg = c + '1f';
+  const bd = c + '40';
+  const sz = small ? 'font-size:9px;padding:1px 5px' : '';
+  return `<span class="g-badge" style="color:${c};background:${bg};border-color:${bd};${sz}">${g}</span>`;
+}
+function genreBadgesHTML(styles, small) { return styles.map(g => genreBadgeHTML(g, small)).join(''); }
+
+function stageLbl(s) { return s === 'principale' ? 'Principale' : 'Pirate Bay'; }
+function stageIcon(s) { return s === 'principale' ? '🎤' : '🏴‍☠️'; }
 
 const enriched = ARTISTS.map(a => ({ ...a, sN: norm(toMin(a.debut)), eN: norm(toMin(a.fin)) }));
 const sorted = [...enriched].sort((a, b) => a.sN - b.sN);
@@ -243,140 +256,296 @@ let favs = new Set();
 try { favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]')); } catch {}
 function saveFavs() { try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch {} }
 
-function stageLbl(s) { return s === 'principale' ? 'Principale' : 'Pirate Bay'; }
-function stageIcon(s) { return s === 'principale' ? '🎤' : '🏴‍☠️'; }
+let activeScreen = 'ro';
+let activeFilter = 'all';
 
 function getConcurrents(a) {
   return enriched.filter(b => b !== a && b.sN < a.eN && b.eN > a.sN).sort((x, y) => x.sN - y.sN);
 }
+function overlapInfo(a, b) {
+  const oS = Math.max(a.sN, b.sN), oE = Math.min(a.eN, b.eN), dur = oE - oS;
+  const full = (b.sN >= a.sN && b.eN <= a.eN) || (a.sN >= b.sN && a.eN <= b.eN);
+  return { dur, label: (full ? 'complet' : 'partiel') + ' · ' + fmtMin(dur) };
+}
+
+function buildFilterBar() {
+  const bar = document.getElementById('filter-bar');
+  const allGenres = [];
+  const seen = new Set();
+  enriched.forEach(a => a.styles.forEach(g => { if (!seen.has(g)) { seen.add(g); allGenres.push(g); } }));
+  let chips = `<button class="chip active" data-filter="all" onclick="setFilter('all',this)">Tout</button>
+<button class="chip" data-filter="scene:principale" onclick="setFilter('scene:principale',this)"><span class="chip-dot" style="background:var(--gold)"></span>Principale</button>
+<button class="chip" data-filter="scene:pirate" onclick="setFilter('scene:pirate',this)"><span class="chip-dot" style="background:var(--teal)"></span>Pirate Bay</button>`;
+  allGenres.forEach(g => {
+    const c = GENRE_COLOR[g] || '#8899aa';
+    chips += `<button class="chip" data-filter="genre:${g}" onclick="setFilter('genre:${g}',this)"><span class="chip-dot" style="background:${c}"></span>${g}</button>`;
+  });
+  bar.innerHTML = chips;
+}
+
+function setFilter(f, el) {
+  activeFilter = f;
+  document.querySelectorAll('#filter-bar .chip').forEach(c => c.classList.remove('active'));
+  if (el) el.classList.add('active');
+  applyFilter();
+}
+
+function applyFilter() {
+  const cards = document.querySelectorAll('#ro-cards .art-card');
+  cards.forEach(card => {
+    const nom = card.dataset.nom;
+    const a = enriched.find(x => x.nom === nom);
+    if (!a) return;
+    let show = true;
+    if (activeFilter === 'all') show = true;
+    else if (activeFilter.startsWith('scene:')) show = a.scene === activeFilter.slice(6);
+    else if (activeFilter.startsWith('genre:')) show = a.styles.includes(activeFilter.slice(6));
+    card.classList.toggle('hidden-filter', !show);
+  });
+}
+
+function buildConcPanel(panel, a) {
+  if (panel.dataset.built) return;
+  panel.dataset.built = '1';
+  const concs = getConcurrents(a);
+  if (!concs.length) { panel.innerHTML = '<div style="padding:10px 0;font-size:12px;color:var(--mut)">Aucun concert simultané.</div>'; return; }
+  panel.innerHTML = concs.map(c => {
+    const ov = overlapInfo(a, c);
+    const fA = favs.has(c.nom) ? ' active' : '';
+    return `<div class="conc-item ${c.scene}">
+      <div class="conc-time">${c.debut}</div>
+      <div class="conc-info">
+        <div class="conc-nom">${c.nom}</div>
+        <div class="conc-genres">${genreBadgesHTML(c.styles, true)}<span class="pill ${c.scene}" style="font-size:9px;padding:1px 5px;margin-left:2px">${stageLbl(c.scene)}</span></div>
+        ${c.note ? `<div style="font-size:10px;color:var(--mut);font-style:italic;margin-top:2px">${c.note}</div>` : ''}
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">
+        <span class="conc-overlap">${ov.label}</span>
+        <button class="fav-btn${fA}" data-cnom="${c.nom}" style="font-size:9px;padding:2px 7px">♥</button>
+      </div>
+    </div>`;
+  }).join('');
+  panel.querySelectorAll('.fav-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const cn = btn.dataset.cnom;
+      favs.has(cn) ? favs.delete(cn) : favs.add(cn);
+      saveFavs();
+      btn.classList.toggle('active', favs.has(cn));
+      syncFavBtn(cn);
+    });
+  });
+}
+
+function syncFavBtn(nom) {
+  document.querySelectorAll(`.fav-btn[data-nom="${CSS.escape(nom)}"]`).forEach(b => b.classList.toggle('active', favs.has(nom)));
+}
 
 function renderRO() {
-  const nm = nowN(), body = document.getElementById('ro-body');
-  body.innerHTML = '';
+  const nm = nowN(), container = document.getElementById('ro-cards');
+  container.innerHTML = '';
   sorted.forEach(a => {
-    const conc = getConcurrents(a);
-    const hasConc = conc.length > 0;
-    const tr = document.createElement('tr');
-    tr.className = a.scene;
-    if (hasConc) tr.classList.add('expandable');
-    if (a.eN <= nm) tr.classList.add('past');
+    const concs = getConcurrents(a);
     const isNow = a.sN <= nm && a.eN > nm;
-    if (isNow) tr.classList.add('now-row');
+    const isPast = a.eN <= nm;
     const fA = favs.has(a.nom) ? ' active' : '';
-    const badge = isNow ? '<span class="now-badge">▶ Live</span>' : '';
-    const arrow = hasConc ? '<span class="expand-arrow">▾</span>' : '';
-    tr.innerHTML = `
-      <td>
-        <span class="ro-time">${a.debut}</span>
-        <span class="ro-fin">→ ${a.fin}</span>
-      </td>
-      <td>
-        <div class="ro-name">${a.nom}${badge}${arrow}</div>
-        ${a.note ? `<div class="ro-note">${a.note}</div>` : ''}
-        <button class="fav-btn${fA}">♥ à voir</button>
-      </td>
-      <td><span class="pill ${a.scene}">${stageLbl(a.scene)}</span></td>
-      <td class="ro-sty">${a.style}</td>
-    `;
-    tr.querySelector('.fav-btn').addEventListener('click', e => {
+    const badge = isNow ? ' <span class="now-badge">▶ Live</span>' : '';
+    const card = document.createElement('div');
+    card.className = `art-card ${a.scene}${isPast ? ' past' : ''}${isNow ? ' now-card-state' : ''}`;
+    card.dataset.nom = a.nom;
+    card.innerHTML = `
+      <div class="card-stripe"></div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="card-time">
+            <span class="card-debut">${a.debut}</span>
+            <span class="card-fin">→ ${a.fin}</span>
+          </div>
+          <div class="card-info">
+            <div class="card-nom">${a.nom}${badge}</div>
+            <div class="card-genres">${genreBadgesHTML(a.styles, false)}${a.format ? `<span class="format-tag">${a.format}</span>` : ''}</div>
+            ${a.note ? `<div class="card-note">${a.note}</div>` : ''}
+          </div>
+          <div class="card-right">
+            <span class="pill ${a.scene}">${stageLbl(a.scene)}</span>
+            <button class="fav-btn${fA}" data-nom="${a.nom}">♥</button>
+          </div>
+        </div>
+        ${concs.length ? `<button class="card-expand"><span class="expand-arrow">▾</span> ${concs.length} simultané${concs.length > 1 ? 's' : ''}</button><div class="conc-panel"></div>` : '<div style="height:11px"></div>'}
+      </div>`;
+    const favBtn = card.querySelector('.card-right .fav-btn');
+    favBtn.addEventListener('click', e => {
       e.stopPropagation();
       favs.has(a.nom) ? favs.delete(a.nom) : favs.add(a.nom);
       saveFavs();
-      e.currentTarget.classList.toggle('active', favs.has(a.nom));
+      favBtn.classList.toggle('active', favs.has(a.nom));
+      if (activeScreen === 'favs') renderFavs();
     });
-    body.appendChild(tr);
-
-    if (hasConc) {
-      const dr = document.createElement('tr');
-      dr.className = 'ro-detail-row';
-      const dtd = document.createElement('td');
-      dtd.colSpan = 4;
-      dtd.className = 'ro-detail-cell';
-      conc.forEach(c => {
-        const item = document.createElement('div');
-        item.className = 'ro-detail-item ' + c.scene;
-        item.innerHTML = `
-          <span class="ro-detail-time">${c.debut}</span>
-          <span class="ro-detail-fin">→ ${c.fin}</span>
-          <span class="ro-detail-name">${c.nom}${c.note ? `<span class="ro-detail-note">${c.note}</span>` : ''}</span>
-          <span><span class="pill ${c.scene}" style="font-size:9px;padding:1px 5px">${stageLbl(c.scene)}</span></span>
-        `;
-        dtd.appendChild(item);
-      });
-      dr.appendChild(dtd);
-      body.appendChild(dr);
-      tr.addEventListener('click', () => {
-        tr.classList.toggle('open');
-        dr.classList.toggle('open');
+    if (concs.length) {
+      const btn = card.querySelector('.card-expand');
+      const panel = card.querySelector('.conc-panel');
+      btn.addEventListener('click', () => {
+        const open = panel.classList.toggle('open');
+        btn.classList.toggle('open', open);
+        if (open) buildConcPanel(panel, a);
       });
     }
+    container.appendChild(card);
+  });
+  applyFilter();
+}
+
+function tickRO() {
+  const nm = nowN();
+  document.querySelectorAll('#ro-cards .art-card').forEach(card => {
+    const a = enriched.find(x => x.nom === card.dataset.nom);
+    if (!a) return;
+    const isNow = a.sN <= nm && a.eN > nm, isPast = a.eN <= nm;
+    card.classList.toggle('past', isPast);
+    card.classList.toggle('now-card-state', isNow);
+    const badge = card.querySelector('.now-badge');
+    if (isNow && !badge) {
+      const nomEl = card.querySelector('.card-nom');
+      nomEl.insertAdjacentHTML('beforeend', ' <span class="now-badge">▶ Live</span>');
+    } else if (!isNow && badge) badge.remove();
   });
 }
 
 function renderLive() {
   const nm = nowN(), el = document.getElementById('live-content');
-  const eStart = norm(toMin('19h00')), eEnd = norm(toMin('04h00'));
-
-  if (nm > eEnd) {
-    el.innerHTML = '<div class="state-msg"><strong>Merci Illusion !</strong>Le programme est terminé. À la prochaine !</div>';
+  const status = eventStatus();
+  if (status === 'before') {
+    const eStart = norm(toMin('19h00'));
+    el.innerHTML = `<div class="state-msg"><strong>Illusion BZH</strong>L'événement commence dans ${fmtMin(eStart - nm)}<br><span style="font-size:12px;color:var(--dim);display:block;margin-top:8px">Ouverture des portes à 19h00</span></div>`;
     return;
   }
-  if (nm < eStart) {
-    el.innerHTML = `<div class="state-msg">L’événement commence<br>dans ${fmtMin(eStart - nm)}<br><span style="font-size:12px;color:var(--dim);margin-top:8px;display:block">Ouverture des portes à 19h00</span></div>`;
+  if (status === 'after') {
+    el.innerHTML = '<div class="state-msg"><strong>Merci Illusion !</strong>Le programme est terminé. À la prochaine !</div>';
     return;
   }
-
-  const cur = enriched.filter(a => a.sN <= nm && a.eN > nm);
-  const nxt = enriched.filter(a => a.sN > nm).sort((a, b) => a.sN - b.sN).slice(0, 5);
-  let html = '<div class="live-sec"><span class="pulse-dot"></span> En ce moment</div>';
-
-  if (!cur.length) {
-    html += '<div class="state-msg" style="padding:30px 20px">Pause entre deux artistes</div>';
-  } else {
-    cur.forEach(a => {
-      const dur = a.eN - a.sN;
-      const pct = Math.min(100, ((nm - a.sN) / dur) * 100).toFixed(1);
-      const rem = Math.ceil(a.eN - nm);
-      html += `<div class="now-card ${a.scene}">
-        <div class="now-stage">${stageIcon(a.scene)} ${a.scene === 'principale' ? 'Scène Principale' : 'The Pirate Bay'}</div>
-        <div class="now-artist">${a.nom}</div>
-        <div class="now-meta">${a.style} · ${a.debut}–${a.fin}</div>
-        ${a.note ? `<div class="now-note">${a.note}</div>` : ''}
-        <div class="prog"><div class="prog-fill" style="width:${pct}%"></div></div>
-        <div class="prog-rem">Il reste ${fmtMin(rem)}</div>
-      </div>`;
-    });
-  }
-
-  if (nxt.length) {
-    html += '<div class="live-sec">À venir</div>';
-    nxt.forEach(a => {
-      const wait = Math.ceil(a.sN - nm);
-      html += `<div class="next-card ${a.scene}">
-        <div class="next-time">${a.debut}</div>
-        <div class="next-info">
-          <div class="next-name">${a.nom}</div>
-          <div class="next-sub"><span class="pill ${a.scene}" style="font-size:9px;padding:1px 5px">${stageLbl(a.scene)}</span> · ${a.style}</div>
-        </div>
-        <div class="next-wait">${fmtWait(wait)}</div>
-      </div>`;
-    });
-  }
+  const scenes = ['principale', 'pirate'];
+  let html = '';
+  scenes.forEach(scene => {
+    const sceneArtists = enriched.filter(a => a.scene === scene);
+    const cur = sceneArtists.filter(a => a.sN <= nm && a.eN > nm);
+    const nxt = sceneArtists.filter(a => a.sN > nm).sort((a, b) => a.sN - b.sN).slice(0, 2);
+    const hdrCls = scene === 'principale' ? 'principale-hdr' : 'pirate-hdr';
+    const lbl = scene === 'principale' ? 'Scène Principale' : 'The Pirate Bay';
+    html += `<div class="live-stage-sec"><div class="live-stage-hdr ${hdrCls}">${stageIcon(scene)} ${lbl}</div>`;
+    if (cur.length) {
+      html += '<div class="live-sec"><span class="pulse-dot"></span> En ce moment</div>';
+      cur.forEach(a => {
+        const dur = a.eN - a.sN, pct = Math.min(100, ((nm - a.sN) / dur) * 100).toFixed(1), rem = Math.ceil(a.eN - nm);
+        html += `<div class="live-now-card ${a.scene}">
+          <div class="live-artist">${a.nom}</div>
+          <div class="live-meta">${a.debut} → ${a.fin}</div>
+          <div class="live-genres">${genreBadgesHTML(a.styles, false)}${a.format ? `<span class="format-tag">${a.format}</span>` : ''}</div>
+          ${a.note ? `<div class="live-note">${a.note}</div>` : ''}
+          <div class="prog"><div class="prog-fill" style="width:${pct}%"></div></div>
+          <div class="prog-rem">Il reste ${fmtMin(rem)}</div>
+        </div>`;
+      });
+    } else {
+      html += '<div class="pause-block">Pause entre deux artistes</div>';
+    }
+    if (nxt.length) {
+      html += '<div class="live-sec">À venir</div>';
+      nxt.forEach(a => {
+        const wait = Math.ceil(a.sN - nm);
+        html += `<div class="next-card ${a.scene}">
+          <div class="next-time">${a.debut}</div>
+          <div class="next-info">
+            <div class="next-nom">${a.nom}</div>
+            <div class="next-sub">${genreBadgesHTML(a.styles, true)}</div>
+          </div>
+          <div class="next-wait">${fmtWait(wait)}</div>
+        </div>`;
+      });
+    }
+    html += '</div>';
+  });
   el.innerHTML = html;
 }
 
-let activeScreen = 'ro';
+function renderFavs() {
+  const el = document.getElementById('favs-content');
+  const favList = sorted.filter(a => favs.has(a.nom));
+  if (!favList.length) {
+    el.innerHTML = '<div class="favs-empty"><strong>★ Aucun favori</strong>Ajoutez des artistes avec ♥ dans le Programme.</div>';
+    return;
+  }
+  const conflicts = [];
+  for (let i = 0; i < favList.length; i++) {
+    for (let j = i + 1; j < favList.length; j++) {
+      const a = favList[i], b = favList[j];
+      if (a.sN < b.eN && b.sN < a.eN) conflicts.push([a.nom, b.nom]);
+    }
+  }
+  let html = '';
+  conflicts.forEach(([n1, n2]) => {
+    html += `<div class="conflict-warn">Horaires qui se chevauchent : <strong>${n1}</strong> &amp; <strong>${n2}</strong></div>`;
+  });
+  favList.forEach(a => {
+    const nm = nowN(), isNow = a.sN <= nm && a.eN > nm, isPast = a.eN <= nm;
+    const badge = isNow ? ' <span class="now-badge">▶ Live</span>' : '';
+    html += `<div class="art-card ${a.scene}${isPast ? ' past' : ''}${isNow ? ' now-card-state' : ''}">
+      <div class="card-stripe"></div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="card-time"><span class="card-debut">${a.debut}</span><span class="card-fin">→ ${a.fin}</span></div>
+          <div class="card-info">
+            <div class="card-nom">${a.nom}${badge}</div>
+            <div class="card-genres">${genreBadgesHTML(a.styles, false)}${a.format ? `<span class="format-tag">${a.format}</span>` : ''}</div>
+            ${a.note ? `<div class="card-note">${a.note}</div>` : ''}
+          </div>
+          <div class="card-right">
+            <span class="pill ${a.scene}">${stageLbl(a.scene)}</span>
+            <button class="fav-btn active" data-nom="${a.nom}">♥</button>
+          </div>
+        </div>
+        <div style="height:11px"></div>
+      </div>
+    </div>`;
+  });
+  el.innerHTML = html;
+  el.querySelectorAll('.fav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const nom = btn.dataset.nom;
+      favs.delete(nom);
+      saveFavs();
+      renderFavs();
+    });
+  });
+}
+
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('screen-' + id).classList.add('active');
   document.getElementById('btn-' + id).classList.add('active');
+  document.getElementById('filter-bar').style.display = id === 'ro' ? '' : 'none';
   activeScreen = id;
   if (id === 'live') renderLive();
+  else if (id === 'favs') renderFavs();
 }
 
+buildFilterBar();
 renderRO();
-setInterval(() => { if (activeScreen === 'live') renderLive(); else renderRO(); }, 60000);
+document.getElementById('filter-bar').style.display = '';
+
+setInterval(() => {
+  if (activeScreen === 'live') renderLive();
+  else if (activeScreen === 'favs') renderFavs();
+  else tickRO();
+}, 60000);
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) {
+    if (activeScreen === 'live') renderLive();
+    else if (activeScreen === 'favs') renderFavs();
+    else tickRO();
+  }
+});
 </script>
 </body>
 </html>
