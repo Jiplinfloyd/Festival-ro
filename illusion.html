@@ -100,6 +100,21 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Roboto
 .fav-btn:hover{border-color:rgba(212,144,48,.55);color:rgba(212,144,48,.8);background:rgba(212,144,48,.06)}
 .fav-btn.active{border-color:var(--gold);color:var(--gold-l);background:rgba(212,144,48,.18);box-shadow:0 0 10px rgba(212,144,48,.2)}
 
+/* ── ACCORDION ── */
+.ro-tbl tr.expandable{cursor:pointer}
+.expand-arrow{font-size:11px;color:var(--mut);margin-left:5px;vertical-align:middle;display:inline-block;transition:transform .15s}
+.ro-tbl tr.expandable.open .expand-arrow{transform:rotate(180deg)}
+.ro-detail-row{display:none}
+.ro-detail-row.open{display:table-row}
+.ro-detail-cell{padding:0!important;border-bottom:1px solid var(--bd)!important}
+.ro-detail-item{display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(7,8,15,.5);border-top:1px solid var(--dim)}
+.ro-detail-time{font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;letter-spacing:1px;min-width:46px;font-variant-numeric:tabular-nums}
+.ro-detail-item.principale .ro-detail-time{color:var(--gold)}
+.ro-detail-item.pirate .ro-detail-time{color:var(--teal)}
+.ro-detail-fin{font-size:11px;color:var(--mut);min-width:46px}
+.ro-detail-name{flex:1;font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;letter-spacing:.3px;min-width:0}
+.ro-detail-note{display:block;font-size:10px;color:var(--mut);font-style:italic;font-weight:400;margin-top:1px}
+
 /* ── LIVE ── */
 .live-sec{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--mut);margin:24px 0 12px;display:flex;align-items:center;gap:10px}
 .live-sec::after{content:'';flex:1;height:1px;background:var(--bd)}
@@ -231,24 +246,32 @@ function saveFavs() { try { localStorage.setItem(FAV_KEY, JSON.stringify([...fav
 function stageLbl(s) { return s === 'principale' ? 'Principale' : 'Pirate Bay'; }
 function stageIcon(s) { return s === 'principale' ? '🎤' : '🏴‍☠️'; }
 
+function getConcurrents(a) {
+  return enriched.filter(b => b !== a && b.sN < a.eN && b.eN > a.sN).sort((x, y) => x.sN - y.sN);
+}
+
 function renderRO() {
   const nm = nowN(), body = document.getElementById('ro-body');
   body.innerHTML = '';
   sorted.forEach(a => {
+    const conc = getConcurrents(a);
+    const hasConc = conc.length > 0;
     const tr = document.createElement('tr');
     tr.className = a.scene;
+    if (hasConc) tr.classList.add('expandable');
     if (a.eN <= nm) tr.classList.add('past');
     const isNow = a.sN <= nm && a.eN > nm;
     if (isNow) tr.classList.add('now-row');
     const fA = favs.has(a.nom) ? ' active' : '';
     const badge = isNow ? '<span class="now-badge">▶ Live</span>' : '';
+    const arrow = hasConc ? '<span class="expand-arrow">▾</span>' : '';
     tr.innerHTML = `
       <td>
         <span class="ro-time">${a.debut}</span>
         <span class="ro-fin">→ ${a.fin}</span>
       </td>
       <td>
-        <div class="ro-name">${a.nom}${badge}</div>
+        <div class="ro-name">${a.nom}${badge}${arrow}</div>
         ${a.note ? `<div class="ro-note">${a.note}</div>` : ''}
         <button class="fav-btn${fA}">♥ à voir</button>
       </td>
@@ -262,6 +285,31 @@ function renderRO() {
       e.currentTarget.classList.toggle('active', favs.has(a.nom));
     });
     body.appendChild(tr);
+
+    if (hasConc) {
+      const dr = document.createElement('tr');
+      dr.className = 'ro-detail-row';
+      const dtd = document.createElement('td');
+      dtd.colSpan = 4;
+      dtd.className = 'ro-detail-cell';
+      conc.forEach(c => {
+        const item = document.createElement('div');
+        item.className = 'ro-detail-item ' + c.scene;
+        item.innerHTML = `
+          <span class="ro-detail-time">${c.debut}</span>
+          <span class="ro-detail-fin">→ ${c.fin}</span>
+          <span class="ro-detail-name">${c.nom}${c.note ? `<span class="ro-detail-note">${c.note}</span>` : ''}</span>
+          <span><span class="pill ${c.scene}" style="font-size:9px;padding:1px 5px">${stageLbl(c.scene)}</span></span>
+        `;
+        dtd.appendChild(item);
+      });
+      dr.appendChild(dtd);
+      body.appendChild(dr);
+      tr.addEventListener('click', () => {
+        tr.classList.toggle('open');
+        dr.classList.toggle('open');
+      });
+    }
   });
 }
 
