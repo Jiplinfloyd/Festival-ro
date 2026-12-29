@@ -774,7 +774,7 @@ function saveHomeScreen(s){ try{ if(s) localStorage.setItem(HOMESCREEN_KEY,s); e
 function toggleHomeScreen(){
   const cur=loadHomeScreen();
   const s=currentScreen;
-  if(!['ro','share','live'].includes(s)) return;
+  if(!['ro','share','live','lineup'].includes(s)) return;
   saveHomeScreen(cur===s?null:s);
   updateHomeBtnState();
 }
@@ -866,7 +866,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 
   // Décision écran initial
   const savedJours=loadJours();
-  if(savedJours&&savedJours.length&&hasAnySelection()){
+  if(savedJours&&savedJours.length&&(hasAnySelection()||loadHomeScreen()==='lineup')){
     joursChoisis=savedJours;
     goTo(loadHomeScreen()||'ro'); // → écran favori ou running order
   } else if(savedJours&&savedJours.length){
