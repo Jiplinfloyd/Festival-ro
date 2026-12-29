@@ -182,6 +182,7 @@ button:active{transform:translateY(1px);}
 .choix-day-tab:not(.active):hover{color:var(--white);border-color:var(--white);}
 .lineup-days{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;}
 .lineup-day{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:8px 12px;background:none;border:1px solid var(--border);border-radius:2px;color:var(--muted);cursor:pointer;}
+.lineup-style{display:block;margin-top:2px;font-family:'Roboto Condensed',sans-serif;font-size:12px;letter-spacing:.5px;color:var(--muted);text-transform:none;}
 .lineup-day small{font-size:10px;opacity:.7;}
 .lineup-day.active{color:var(--white);border-color:var(--red);background:var(--red);}
 .tab-del{font-size:15px;opacity:.55;line-height:1;margin-left:2px;transition:opacity .15s;}
@@ -636,7 +637,7 @@ const donneesFestival = {
     { heure:"14h15", artistes:[{nom:"ASHEN",style:"Metalcore / Alternative Metal",scene:"Dave Mustage",fin:"14h55"},{nom:"MONDE DE MERDE",style:"Punk",scene:"Bruce Dickinscene",fin:"14h55"}]},
     { heure:"15h00", artistes:[{nom:"BRUIT≤",style:"Post-Rock / Experimental Rock",scene:"Massey Ferguscène",fin:"15h40"},{nom:"RECTAL SMEGMA",style:"Goregrind / Grindcore",scene:"Supositor Stage",fin:"15h40"}]},
     { heure:"15h45", artistes:[{nom:"ILL NIÑO",style:"Nu Metal / Alternative Metal",scene:"Dave Mustage",fin:"16h30"},{nom:"JETSEX",style:"Punk Rock / Punk Hardcore",scene:"Bruce Dickinscene",fin:"16h30"}]},
-    { heure:"16h35", artistes:[{nom:"HOLLOW JAN",style:"Screamo / Post-Rock",scene:"Massey Ferguscène",fin:"17h20"},{nom:"CANCER",style:"Death Meta",scene:"Supositor Stage",fin:"17h20"}]},
+    { heure:"16h35", artistes:[{nom:"HOLLOW JAN",style:"Screamo / Post-Rock",scene:"Massey Ferguscène",fin:"17h20"},{nom:"CANCER",style:"Death Metal",scene:"Supositor Stage",fin:"17h20"}]},
     { heure:"17h25", artistes:[{nom:"ORDEN OGAN",style:"Power Metal",scene:"Dave Mustage",fin:"18h10"},{nom:"THE CASUALTIES",style:"Street Punk / Hardcore Punk",scene:"Bruce Dickinscene",fin:"18h10"}]},
     { heure:"18h15", artistes:[{nom:"MÚR",style:"Progressive Metal / Post-Metal",scene:"Massey Ferguscène",fin:"19h05"},{nom:"GRAVE",style:"Death Metal",scene:"Supositor Stage",fin:"19h05"}]},
     { heure:"19h10", artistes:[{nom:"LEPROUS",style:"Progressive Metal / Art Rock",scene:"Dave Mustage",fin:"20h00"},{nom:"LES 3 FROMAGES",style:"Pop / Rock Humoristique",scene:"Bruce Dickinscene",fin:"20h00"}]},
@@ -667,29 +668,94 @@ const donneesFestival = {
 /* ════ LINE-UP ANNONCÉ 2027 ════════════════════════════════ */
 const LINEUP_2027 = [
   { jour:"JEUDI", label:"Jeudi 19", aConfirmer:5, groupes:[
-    "Agriculture", "Blackwater Holylight", "Cavalera Chaos A.D.", "DevilDriver",
-    "Eluveitie", "Glowsun", "Grima", "Heavy Lungs", "Holy Fawn", "Make Them Suffer",
-    "Shadow of Intent", "Slomosa", "Sventevith", "The HU", "Villagers of Ioannina City",
+    {nom:"Agriculture",style:"Post-Black Metal / Blackgaze"},
+    {nom:"Blackwater Holylight",style:"Doom Metal / Shoegaze"},
+    {nom:"Cavalera Chaos A.D.",style:"Groove Metal / Thrash Metal"},
+    {nom:"DevilDriver",style:"Groove Metal / Melodic Death Metal"},
+    {nom:"Eluveitie",style:"Folk Metal / Melodic Death Metal"},
+    {nom:"Glowsun",style:"Stoner Rock / Psychedelic Rock"},
+    {nom:"Grima",style:"Atmospheric Black Metal"},
+    {nom:"Heavy Lungs",style:"Noise Rock / Post-Punk"},
+    {nom:"Holy Fawn",style:"Shoegaze / Blackgaze"},
+    {nom:"Make Them Suffer",style:"Metalcore / Deathcore"},
+    {nom:"Shadow of Intent",style:"Symphonic Deathcore"},
+    {nom:"Slomosa",style:"Stoner Rock / Desert Rock"},
+    {nom:"Sventevith",style:"Black Metal / Pagan Black Metal"},
+    {nom:"The HU",style:"Folk Metal / Hunnu Rock"},
+    {nom:"Villagers of Ioannina City",style:"Stoner Rock / Folk Rock"},
   ]},
   { jour:"VENDREDI", label:"Vendredi 20", aConfirmer:11, groupes:[
-    "1914", "And So I Watch You From Afar", "Avatar", "Deûle", "Equilibrium",
-    "Gogol Bordello", "I Am Morbid", "Les Chants de Nihil", "Madball", "Marduk", "Nile",
-    "Rhapsody of Fire", "Russian Circles", "Saxon", "The Browning", "The Ocean",
-    "The Prestige", "The Rumjacks", "VCTMS",
+    {nom:"1914",style:"Blackened Death Metal / Doom Metal"},
+    {nom:"And So I Watch You From Afar",style:"Post-Rock / Math Rock"},
+    {nom:"Avatar",style:"Alternative Metal / Groove Metal"},
+    {nom:"Deûle",style:"Noise Rock / Black Metal"},
+    {nom:"Equilibrium",style:"Folk Metal / Symphonic Metal"},
+    {nom:"Gogol Bordello",style:"Gypsy Punk"},
+    {nom:"I Am Morbid",style:"Death Metal"},
+    {nom:"Les Chants de Nihil",style:"Black Metal"},
+    {nom:"Madball",style:"New York Hardcore"},
+    {nom:"Marduk",style:"Black Metal"},
+    {nom:"Nile",style:"Technical Death Metal / Brutal Death Metal"},
+    {nom:"Rhapsody of Fire",style:"Symphonic Power Metal"},
+    {nom:"Russian Circles",style:"Post-Metal / Post-Rock"},
+    {nom:"Saxon",style:"Heavy Metal"},
+    {nom:"The Browning",style:"Electronicore / Deathcore"},
+    {nom:"The Ocean",style:"Progressive Metal / Post-Metal"},
+    {nom:"The Prestige",style:"Post-Hardcore / Mathcore"},
+    {nom:"The Rumjacks",style:"Celtic Punk"},
+    {nom:"VCTMS",style:"Nu Metalcore"},
   ]},
   { jour:"SAMEDI", label:"Samedi 21", aConfirmer:5, groupes:[
-    "Agnostic Front", "Alestorm", "Aurore", "Dark Funeral", "Get The Shot", "Gloryhammer",
-    "Gorod", "Igorrr", "John Bush celebrating the songs of Anthrax, 1993-2003",
-    "Kanonenfieber", "Kanine", "Katatonia", "Killus", "Les Garçons Bouchers", "Lion's Law",
-    "Mucky Pup", "Non Est Deus", "Prong", "Spitting Glass", "Split", "Sun", "Supersobre",
-    "Sylosis", "The Acacia Strain", "Turbonegro",
+    {nom:"Agnostic Front",style:"New York Hardcore"},
+    {nom:"Alestorm",style:"Folk Metal / Pirate Metal"},
+    {nom:"Aurore",style:"Melodic Hardcore / Metalcore"},
+    {nom:"Dark Funeral",style:"Black Metal"},
+    {nom:"Get The Shot",style:"Metallic Hardcore"},
+    {nom:"Gloryhammer",style:"Power Metal"},
+    {nom:"Gorod",style:"Technical Death Metal"},
+    {nom:"Igorrr",style:"Breakcore / Avant-Garde Metal"},
+    {nom:"John Bush celebrating the songs of Anthrax, 1993-2003",style:"Groove Metal / Thrash Metal"},
+    {nom:"Kanonenfieber",style:"Blackened Death Metal"},
+    {nom:"Kanine",style:"Slamming Deathcore / Brutal Deathcore"},
+    {nom:"Katatonia",style:"Progressive Metal / Gothic Metal"},
+    {nom:"Killus",style:"Metal Industriel"},
+    {nom:"Les Garçons Bouchers",style:"Punk Rock / Rock Alternatif"},
+    {nom:"Lion's Law",style:"Oi! / Street Punk"},
+    {nom:"Mucky Pup",style:"Crossover Thrash / Hardcore"},
+    {nom:"Non Est Deus",style:"Black Metal"},
+    {nom:"Prong",style:"Groove Metal / Metal Industriel"},
+    {nom:"Spitting Glass",style:"Metalcore / Hardcore"},
+    {nom:"Split",style:"Hardcore / Sludge Metal"},
+    {nom:"Sun",style:"Brutal Pop / Alternative Metal"},
+    {nom:"Supersobre",style:"Post-Punk / Pop Rock"},
+    {nom:"Sylosis",style:"Thrash Metal / Melodic Death Metal"},
+    {nom:"The Acacia Strain",style:"Deathcore / Metalcore"},
+    {nom:"Turbonegro",style:"Punk Rock / Hard Rock"},
   ]},
   { jour:"DIMANCHE", label:"Dimanche 22", aConfirmer:8, groupes:[
-    "Any Given Day", "Atreyu", "Conan", "Dirty Sound Magnet", "Flotsam & Jetsam",
-    "Godsleep", "Halestorm", "Helloween", "Houle", "Hypocrisy", "Les Bâtards du Roi",
-    "Malevolence", "Mourir", "My Sleeping Karma", "Novelists", "Peelingflesh", "Sadness",
-    "Secret Chiefs 3", "Sons of Arrakis", "Suicidal Angels", "Sunborn", "Wind Rose",
-    "Witchorious",
+    {nom:"Any Given Day",style:"Metalcore"},
+    {nom:"Atreyu",style:"Metalcore"},
+    {nom:"Conan",style:"Doom Metal / Sludge Metal"},
+    {nom:"Dirty Sound Magnet",style:"Psychedelic Rock / Progressive Rock"},
+    {nom:"Flotsam & Jetsam",style:"Thrash Metal"},
+    {nom:"Godsleep",style:"Stoner Rock / Grunge"},
+    {nom:"Halestorm",style:"Hard Rock"},
+    {nom:"Helloween",style:"Power Metal"},
+    {nom:"Houle",style:"Melodic Black Metal / Atmospheric Black Metal"},
+    {nom:"Hypocrisy",style:"Melodic Death Metal"},
+    {nom:"Les Bâtards du Roi",style:"Melodic Black Metal"},
+    {nom:"Malevolence",style:"Metallic Hardcore / Groove Metal"},
+    {nom:"Mourir",style:"Black Metal / Sludge Metal"},
+    {nom:"My Sleeping Karma",style:"Psychedelic Rock / Stoner Rock"},
+    {nom:"Novelists",style:"Progressive Metalcore"},
+    {nom:"Peelingflesh",style:"Slam Death Metal"},
+    {nom:"Sadness",style:"Blackgaze / Depressive Black Metal"},
+    {nom:"Secret Chiefs 3",style:"Experimental Rock / Avant-Garde"},
+    {nom:"Sons of Arrakis",style:"Stoner Rock"},
+    {nom:"Suicidal Angels",style:"Thrash Metal"},
+    {nom:"Sunborn",style:"Alternative Metal / Metalcore"},
+    {nom:"Wind Rose",style:"Power Metal / Folk Metal"},
+    {nom:"Witchorious",style:"Doom Metal / Stoner Rock"},
   ]},
 ];
 let lineupJour = null; // null = tous les jours
@@ -698,7 +764,7 @@ function setLineupJour(j){ lineupJour=j; renderLineup(); }
 function renderLineup(){
   const el = document.getElementById('lineup-content');
   const sub = document.getElementById('lineup-sub');
-  const tous = LINEUP_2027.flatMap(d=>d.groupes).sort((a,b)=>a.localeCompare(b,'fr'));
+  const tous = LINEUP_2027.flatMap(d=>d.groupes).sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));
   const jour = LINEUP_2027.find(d=>d.jour===lineupJour);
   const groupes = jour ? jour.groupes : tous;
   const tabs = [{jour:null,label:'Tous',groupes:tous}, ...LINEUP_2027];
@@ -711,12 +777,12 @@ function renderLineup(){
       ${tabs.map(d=>`<button type="button" class="lineup-day${d.jour===lineupJour?' active':''}" aria-pressed="${d.jour===lineupJour}" onclick="setLineupJour(${d.jour?`'${d.jour}'`:'null'})">${d.label} <small>${d.groupes.length}</small></button>`).join('')}
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;">
-      ${groupes.map(n=>`<span style="
+      ${groupes.map(a=>`<span style="
         display:inline-block;padding:5px 12px;
         background:var(--surface);border:1px solid var(--border);border-radius:2px;
         font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:1px;
         color:var(--white);text-transform:uppercase;
-      ">${n}</span>`).join('')}
+      ">${a.nom}<small class="lineup-style">${a.style}</small></span>`).join('')}
     </div>
     <p style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-top:24px;">
       ${jour ? `+ ${jour.aConfirmer} groupes à confirmer` : "Et bien d'autres à venir…"}
