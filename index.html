@@ -181,7 +181,9 @@ button:active{transform:translateY(1px);}
 .choix-day-tab{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);background:transparent;padding:4px 16px;border-radius:2px;cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s,background .15s;flex-shrink:0;display:flex;align-items:center;gap:6px;}
 .choix-day-tab.active{color:var(--accent);border-color:var(--accent);background:rgba(221,138,43,.08);}
 .choix-day-tab:not(.active):hover{color:var(--white);border-color:var(--white);}
-.lineup-days{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;}
+.lineup-days{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.lineup-select{display:block;width:100%;max-width:320px;margin-bottom:20px;padding:9px 12px;font-family:'Oswald',sans-serif;font-size:16px;letter-spacing:.5px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:2px;cursor:pointer;}
+.lineup-select.active{border-color:var(--accent);color:var(--white);}
 .lineup-day{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:8px 12px;background:none;border:1px solid var(--border);border-radius:2px;color:var(--muted);cursor:pointer;}
 .lineup-style{display:block;margin-top:2px;font-family:'Roboto Condensed',sans-serif;font-size:12px;letter-spacing:.5px;color:var(--muted);text-transform:none;}
 .lineup-day small{font-size:10px;opacity:.7;}
@@ -716,12 +718,35 @@ const LINEUP_2027 = [
 let lineupJour = null; // null = tous les jours
 function setLineupJour(j){ lineupJour=j; renderLineup(); }
 
+// Familles du filtre par style, déduites du texte "style" de chaque groupe.
+// Un groupe peut être dans plusieurs familles ; sans famille reconnue, il va dans « Autres ».
+const FAMILLES_STYLE = [
+  ["Black Metal", /black metal|metal noir|blackgaze|blackened/i],
+  ["Death Metal", /death metal/i],
+  ["Metalcore / Deathcore", /metalcore|deathcore|electronicore/i],
+  ["Hardcore / Punk", /(^|[^a-z])hardcore|punk|oi!|crossover/i],
+  ["Thrash / Groove", /thrash|groove/i],
+  ["Heavy / Power", /heavy metal|power metal|hard rock|symphonic metal/i],
+  ["Folk / Festif", /folk|pirate|dwarven|hunnu|celtic|gypsy|chanson/i],
+  ["Doom / Stoner / Psyché", /doom|stoner|psych|sludge|tundra|sci-fi/i],
+  ["Post / Prog", /post-(rock|metal|black)|progressi|math rock|shoegaze|blackgaze|dark metal/i],
+  ["Alternatif / Indus / Expé", /alternati|nu metal|nu-alt|industri|avant-garde|experimental|noise|breakcore|brutal pop|grunge|instrumental/i],
+];
+let lineupStyle = ''; // '' = tous les styles
+function famillesDe(g){ const f=FAMILLES_STYLE.filter(([,re])=>re.test(g.style)).map(([n])=>n); return f.length?f:['Autres']; }
+function setLineupStyle(f){ lineupStyle=f; renderLineup(); document.getElementById('lineup-style-select').focus(); }
+
 function renderLineup(){
   const el = document.getElementById('lineup-content');
   const sub = document.getElementById('lineup-sub');
   const tous = LINEUP_2027.flatMap(d=>d.groupes).sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));
   const jour = LINEUP_2027.find(d=>d.jour===lineupJour);
-  const groupes = jour ? jour.groupes : tous;
+  const duJour = jour ? jour.groupes : tous;
+  const duStyle = g => !lineupStyle || famillesDe(g).includes(lineupStyle);
+  const groupes = duJour.filter(duStyle);
+  const familles = [...FAMILLES_STYLE.map(([n])=>n),'Autres']
+    .filter(f=>tous.some(g=>famillesDe(g).includes(f)))
+    .map(f=>({nom:f,nb:duJour.filter(g=>famillesDe(g).includes(f)).length}));
   const tabs = [{jour:null,label:'Tous',groupes:tous}, ...LINEUP_2027];
   if(sub) sub.textContent = `Motocultor 2027 · ${tous.length} groupes confirmés · Programme à venir`;
   const html = `
@@ -729,15 +754,19 @@ function renderLineup(){
       19 — 22 août 2027 · Premières annonces · Horaires et scènes à confirmer
     </p>
     <div class="lineup-days" role="group" aria-label="Filtrer par jour">
-      ${tabs.map(d=>`<button type="button" class="lineup-day${d.jour===lineupJour?' active':''}" aria-pressed="${d.jour===lineupJour}" onclick="setLineupJour(${d.jour?`'${d.jour}'`:'null'})">${d.label} <small>${d.groupes.length}</small></button>`).join('')}
+      ${tabs.map(d=>`<button type="button" class="lineup-day${d.jour===lineupJour?' active':''}" aria-pressed="${d.jour===lineupJour}" onclick="setLineupJour(${d.jour?`'${d.jour}'`:'null'})">${d.label} <small>${d.groupes.filter(duStyle).length}</small></button>`).join('')}
     </div>
+    <select id="lineup-style-select" class="lineup-select${lineupStyle?' active':''}" aria-label="Filtrer par style" onchange="setLineupStyle(this.value)">
+      <option value="">Tous les styles</option>
+      ${familles.map(f=>`<option value="${f.nom}"${f.nom===lineupStyle?' selected':''}${f.nb||f.nom===lineupStyle?'':' disabled'}>${f.nom} (${f.nb})</option>`).join('')}
+    </select>
     <div style="display:flex;flex-wrap:wrap;gap:8px;">
       ${groupes.map(a=>`<span style="
         display:inline-block;padding:5px 12px;
         background:var(--surface);border:1px solid var(--border);border-radius:2px;
         font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:1px;
         color:var(--white);text-transform:uppercase;
-      ">${a.nom}<small class="lineup-style">${a.style}</small></span>`).join('')}
+      ">${a.nom}<small class="lineup-style">${a.style}</small></span>`).join('') || '<p style="color:var(--muted);margin:0">Aucun groupe de ce style ce jour-là pour l\'instant.</p>'}
     </div>
     <p style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-top:24px;">
       ${jour ? `+ ${jour.aConfirmer} groupes à confirmer` : "Et bien d'autres à venir…"}
