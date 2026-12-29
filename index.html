@@ -454,6 +454,7 @@ body.pdf-mode .ro-detail-row{display:none!important;}
     <button class="nav-btn active" onclick="goTo('ro')">Running Order</button>
     <button class="nav-btn" onclick="goTo('share')">Partage</button>
     <button class="nav-btn" onclick="goTo('live')">🔴 Live</button>
+    <button class="nav-btn" onclick="goTo('lineup')">Line-up</button>
     <button class="nav-btn-home" id="btnHome" title="Épingler cet écran comme page de démarrage" onclick="toggleHomeScreen()">⭐</button>
   </div>
 </header>
@@ -508,6 +509,13 @@ body.pdf-mode .ro-detail-row{display:none!important;}
   <!-- ÉCRAN 4 : MODE LIVE -->
   <div class="screen" id="screen-live">
     <div id="live-content"></div>
+  </div>
+
+  <!-- ÉCRAN 6 : LINE-UP ANNONCÉ -->
+  <div class="screen" id="screen-lineup">
+    <div class="ro-title">Line-<span>up</span></div>
+    <div class="ro-sub" id="lineup-sub">Motocultor · Groupes confirmés</div>
+    <div id="lineup-content"></div>
   </div>
 
   <!-- ÉCRAN 5 : PARTAGE -->
@@ -652,6 +660,49 @@ const donneesFestival = {
   ],
 };
 
+/* ════ LINE-UP ANNONCÉ ════════════════════════════════ */
+const LINEUP_2026 = [
+  "1914","Agnostic Front","Agriculture","Alestorm","And So I Watch You From Afar",
+  "Any Given Day","Atreyu","Aurore","Avatar","Blackwater Holylight",
+  "Cavalera Chaos A.D.","Conan","Dark Funeral","Deûle","DevilDriver",
+  "Dirty Sound Magnet","Eluveitie","Equilibrium","Flotsam & Jetsam",
+  "Get The Shot","Gloryhammer","Glowsun","Godsleep","Gogol Bordello","Gorod",
+  "Grima","Halestorm","Heavy Lungs","Helloween","Holy Fawn","Houle",
+  "Hypocrisy","I Am Morbid","Igorrr","John Bush celebrating the songs of Anthrax, 1993-2003",
+  "Kanonenfieber","Kanine","Katatonia","Killus","Les Bâtards du Roi",
+  "Les Chants de Nihil","Les Garçons Bouchers","Lion's Law","Madball",
+  "Make Them Suffer","Malevolence","Marduk","Mourir","Mucky Pup",
+  "My Sleeping Karma","Nile","Non Est Deus","Novelists","Peelingflesh","Prong",
+  "Rhapsody of Fire","Russian Circles","Sadness","Saxon","Secret Chiefs 3",
+  "Shadow of Intent","Slomosa","Sons of Arrakis","Spitting Glass","Split",
+  "Suicidal Angels","Sun","Sunborn","Supersobre","Sventevith","Sylosis",
+  "The Acacia Strain","The Browning","The HU","The Ocean","The Prestige",
+  "The Rumjacks","Turbonegro","VCTMS","Villagers of Ioannina City","Wind Rose",
+  "Witchorious",
+];
+
+function renderLineup(){
+  const el = document.getElementById('lineup-content');
+  const sub = document.getElementById('lineup-sub');
+  if(sub) sub.textContent = `Motocultor · ${LINEUP_2026.length} groupes confirmés · Programme à venir`;
+  const html = `
+    <p style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:20px;">
+      Premières annonces · Horaires et scènes à confirmer
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      ${LINEUP_2026.map(n=>`<span style="
+        display:inline-block;padding:5px 12px;
+        background:var(--surface);border:1px solid var(--border);border-radius:2px;
+        font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:1px;
+        color:var(--white);text-transform:uppercase;
+      ">${n}</span>`).join('')}
+    </div>
+    <p style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-top:24px;">
+      Et bien d'autres à venir…
+    </p>`;
+  el.innerHTML = html;
+}
+
 /* ════ CONSTANTES ════════════════════════════════════ */
 const STORAGE_KEY    = 'RO:motocultor2026:v3';
 const JOURS_KEY      = 'RO:motocultor2026:jours';
@@ -727,12 +778,13 @@ function goTo(screen){
   nav.classList.toggle('hidden', screen==='jours'||screen==='choix');
   document.querySelectorAll('.nav-btn').forEach((b,i)=>{
     b.classList.toggle('active',
-      (i===0&&screen==='ro')||(i===1&&screen==='share')||(i===2&&screen==='live'));
+      (i===0&&screen==='ro')||(i===1&&screen==='share')||(i===2&&screen==='live')||(i===3&&screen==='lineup'));
   });
   if(screen==='ro')     renderRO();
   if(screen==='live')   renderLive();
   if(screen==='choix')  buildChoixUI();
   if(screen==='share')  renderShare();
+  if(screen==='lineup') renderLineup();
   if(screen!=='choix')  document.documentElement.style.setProperty('--choix-tabs-h','0px');
   updateHomeBtnState();
   window.scrollTo({top:0,behavior:'smooth'});
