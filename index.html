@@ -3,54 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Running Order – Motocultor 2026</title>
+  <title>Motocultor 2027 – Line-up &amp; Running Order</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;700&family=Federo&display=swap" rel="stylesheet">
   <style>
 :root{
-  --bg:#0c0b0b; --bg2:#111010; --surface:#181515; --surface2:#1e1b1b;
-  --border:#2e2828; --text:#d8d0c8; --muted:#7a726a;
-  --red:#c8161e; --red2:#e8222b; --red-glow:rgba(200,22,30,.28);
-  --gold:#c8962a; --white:#f0ebe4;
-  --scene-dave:#1a6fbe; --scene-dave-bg:rgba(26,111,190,.12);
-  --scene-bruce:#2a9e5a; --scene-bruce-bg:rgba(42,158,90,.12);
-  --scene-massey:#9b3fc8; --scene-massey-bg:rgba(155,63,200,.12);
-  --scene-supo:#c87a1a; --scene-supo-bg:rgba(200,122,26,.12);
+  /* Palette Motocultor 2027 : brun nuit, crème, orange braise, rouge */
+  --bg:#22140f; --bg2:#180d09; --surface:#34251b; --surface2:#3e2d20;
+  --border:#5a4830; --text:#ecd6a6; --muted:#b8a27a; --ink:#22140f;
+  --accent:#e6982c; --accent2:#eeaf52; --accent-glow:rgba(230,152,44,.22);
+  --red:#d43724; --gold:#e3c65a; --white:#ffe4a9;
+  --grad:linear-gradient(180deg,#f5c779,#eeaf52 55%,#c59044);
+  --titre:'Federo','Palatino Linotype',Palatino,Georgia,serif;
+  --scene-dave:#1a6fbe; --scene-dave-bg:rgba(26,111,190,.18);
+  --scene-bruce:#2a9e5a; --scene-bruce-bg:rgba(42,158,90,.18);
+  --scene-massey:#9b3fc8; --scene-massey-bg:rgba(155,63,200,.18);
+  --scene-supo:#c87a1a; --scene-supo-bg:rgba(200,122,26,.18);
 }
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
 body{
-  background:radial-gradient(ellipse 900px 400px at 50% -60px,rgba(180,10,14,.12) 0%,transparent 70%),
+  background:radial-gradient(ellipse 900px 400px at 50% -60px,rgba(212,55,36,.24) 0%,transparent 70%),
              linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
-  color:var(--text); font-family:'Roboto Condensed','Arial Narrow',sans-serif; min-height:100vh;
+  color:var(--text); font-family:'Barlow','Arial Narrow',sans-serif; min-height:100vh;
 }
 
 /* HEADER */
 .site-header{
-  background:linear-gradient(180deg,#0a0808 0%,#12100f 100%);
+  background:linear-gradient(180deg,#180d09 0%,#22140f 100%);
   border-bottom:2px solid var(--red); padding:12px 24px 8px;
   text-align:center; position:sticky; top:0; z-index:100;
-  box-shadow:0 4px 32px rgba(0,0,0,.7),0 2px 12px var(--red-glow);
+  box-shadow:0 4px 32px rgba(0,0,0,.7),0 2px 12px var(--accent-glow);
 }
 .festival-name{
-  font-family:'Bebas Neue',sans-serif; font-size:clamp(22px,4vw,42px);
-  color:var(--white); letter-spacing:6px; line-height:1;
-  text-shadow:0 0 20px var(--red-glow),0 2px 4px rgba(0,0,0,.9);
+  font-family:var(--titre); font-size:clamp(22px,4vw,42px);
+  color:var(--white); letter-spacing:3px; line-height:1;
+  text-shadow:0 0 20px var(--accent-glow),0 2px 4px rgba(0,0,0,.9);
 }
-.festival-name span{color:var(--red);}
-.festival-sub{font-family:'Oswald',sans-serif;font-size:10px;font-weight:300;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-top:2px;}
+.festival-name span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;}
+.festival-sub{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:300;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-top:2px;}
 .header-nav{display:flex;justify-content:center;gap:6px;margin-top:8px;}
 .header-nav.hidden{display:none;}
 .nav-btn{
-  font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;
   padding:5px 14px;border:1px solid var(--border);border-radius:2px;cursor:pointer;
   background:transparent;color:var(--muted);transition:all .15s;box-shadow:none;
 }
 .nav-btn:hover{color:var(--white);border-color:var(--muted);}
-.nav-btn.active{background:var(--red);color:var(--white);border-color:var(--red);box-shadow:0 2px 12px var(--red-glow);}
+.nav-btn.active{background:var(--accent);color:var(--ink);border-color:var(--accent);box-shadow:0 2px 12px var(--accent-glow);}
 .nav-btn-home{background:none;border:none;padding:5px 6px;cursor:pointer;font-size:15px;color:var(--muted);transition:color .15s;line-height:1;box-shadow:none;opacity:.5;}
 .nav-btn-home:hover,.nav-btn-home.active{opacity:1;color:var(--gold);}
-.nav-btn-home.active{text-shadow:0 0 8px rgba(200,150,42,.6);}
+.nav-btn-home.active{text-shadow:0 0 8px rgba(227,198,90,.6);}
 
 /* LAYOUT */
 main{max-width:1100px;margin:0 auto;padding:36px 20px 60px;}
@@ -59,13 +62,13 @@ main{max-width:1100px;margin:0 auto;padding:36px 20px 60px;}
 
 /* BUTTONS */
 button{
-  font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;text-transform:uppercase;
+  font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;letter-spacing:3px;text-transform:uppercase;
   padding:12px 28px;border:none;border-radius:3px;cursor:pointer;
-  background:var(--red);color:var(--white);
+  background:var(--white);color:var(--ink);
   transition:background .15s,box-shadow .15s,transform .08s;
-  box-shadow:0 4px 20px var(--red-glow),inset 0 1px 0 rgba(255,255,255,.07);
+  box-shadow:0 4px 20px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,.07);
 }
-button:hover{background:var(--red2);box-shadow:0 6px 28px rgba(200,22,30,.45);}
+button:hover{background:var(--accent2);box-shadow:0 6px 28px rgba(230,152,44,.45);}
 button:active{transform:translateY(1px);}
 .btn-ghost{background:var(--surface2);color:var(--muted);border:1px solid var(--border);box-shadow:none;font-size:14px;letter-spacing:2px;}
 .btn-ghost:hover{color:var(--text);border-color:var(--muted);background:var(--surface2);}
@@ -74,86 +77,86 @@ button:active{transform:translateY(1px);}
 #screen-jours{flex-direction:column;align-items:center;justify-content:center;min-height:65vh;}
 #screen-jours.active{display:flex;}
 .setup-card{
-  background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--red);
+  background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--accent);
   border-radius:4px;padding:36px 40px 40px;max-width:500px;width:100%;
   box-shadow:0 8px 48px rgba(0,0,0,.5);text-align:center;
 }
-.setup-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,6vw,56px);letter-spacing:8px;color:var(--white);line-height:1;margin:0 0 4px;text-shadow:0 0 30px var(--red-glow);}
-.setup-title span{color:var(--red);}
-.setup-sub{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:32px;}
-.setup-label{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;}
+.setup-title{font-family:var(--titre);font-size:clamp(32px,6vw,56px);letter-spacing:2px;color:var(--white);line-height:1;margin:0 0 4px;text-shadow:0 0 30px var(--accent-glow);}
+.setup-title span{color:var(--accent);}
+.setup-sub{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:32px;}
+.setup-label{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;}
 .day-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px;}
 .day-toggle{
   display:flex;align-items:center;gap:10px;
-  font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;
+  font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:20px;letter-spacing:2px;
   color:var(--text);cursor:pointer;
   border:1px solid var(--border);padding:10px 16px;border-radius:3px;
   background:var(--surface2);transition:all .15s;user-select:none;
 }
-.day-toggle:hover{border-color:var(--red);color:var(--white);}
+.day-toggle:hover{border-color:var(--accent);color:var(--white);}
 .day-toggle input{display:none;}
 .dtc{width:16px;height:16px;border:1px solid var(--border);border-radius:2px;background:var(--bg);flex-shrink:0;transition:all .15s;display:flex;align-items:center;justify-content:center;}
-.day-toggle:has(input:checked) .dtc{background:var(--red);border-color:var(--red);box-shadow:0 0 6px var(--red-glow);}
-.day-toggle:has(input:checked) .dtc::after{content:"✓";font-size:11px;color:#fff;font-family:sans-serif;}
-.day-toggle:has(input:checked){border-color:var(--red);background:rgba(200,22,30,.08);color:var(--white);box-shadow:0 0 12px var(--red-glow);}
-.day-date{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:1px;color:var(--muted);margin-left:auto;}
+.day-toggle:has(input:checked) .dtc{background:var(--accent);border-color:var(--accent);box-shadow:0 0 6px var(--accent-glow);}
+.day-toggle:has(input:checked) .dtc::after{content:"✓";font-size:11px;color:var(--ink);font-family:sans-serif;}
+.day-toggle:has(input:checked){border-color:var(--accent);background:rgba(230,152,44,.08);color:var(--white);box-shadow:0 0 12px var(--accent-glow);}
+.day-date{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:1px;color:var(--muted);margin-left:auto;}
 
 /* ── ÉCRAN 2 : CHOIX ── */
-.choix-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,5vw,56px);letter-spacing:8px;color:var(--white);line-height:1;margin:0 0 4px;text-shadow:0 0 30px var(--red-glow);}
-.choix-title span{color:var(--red);}
-.choix-sub{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:24px;}
+.choix-title{font-family:var(--titre);font-size:clamp(30px,5vw,56px);letter-spacing:2px;color:var(--white);line-height:1;margin:0 0 4px;text-shadow:0 0 30px var(--accent-glow);}
+.choix-title span{color:var(--accent);}
+.choix-sub{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:24px;}
 .scene-legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px;}
-.scene-legend-item{display:flex;align-items:center;gap:6px;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.scene-legend-item{display:flex;align-items:center;gap:6px;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
 .scene-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
 .scene-dot.dave{background:var(--scene-dave);}
 .scene-dot.bruce{background:var(--scene-bruce);}
 .scene-dot.massey{background:var(--scene-massey);}
 .scene-dot.supo{background:var(--scene-supo);}
 .day-group{margin:40px auto 0;max-width:1060px;}
-.day-group h3{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,4vw,48px);letter-spacing:8px;color:var(--white);margin:0 0 4px;text-shadow:0 0 28px var(--red-glow);text-transform:uppercase;line-height:1;}
-.day-bar{height:2px;background:linear-gradient(90deg,var(--red),transparent);margin-bottom:6px;}
+.day-group h3{font-family:var(--titre);font-size:clamp(28px,4vw,48px);letter-spacing:2px;color:var(--white);margin:0 0 4px;text-shadow:0 0 28px var(--accent-glow);text-transform:uppercase;line-height:1;}
+.day-bar{height:2px;background:linear-gradient(90deg,var(--accent),transparent);margin-bottom:6px;}
 .day-progress{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
-.day-progress-label{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;color:var(--muted);white-space:nowrap;min-width:80px;}
+.day-progress-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;color:var(--muted);white-space:nowrap;min-width:80px;}
 .day-progress-track{flex:1;height:3px;background:var(--border);border-radius:2px;overflow:hidden;}
-.day-progress-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .3s ease;}
-.day-progress-count{font-family:'Bebas Neue',sans-serif;font-size:15px;color:var(--muted);white-space:nowrap;min-width:44px;text-align:right;}
+.day-progress-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .3s ease;}
+.day-progress-count{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;color:var(--muted);white-space:nowrap;min-width:44px;text-align:right;}
 .slot{display:flex;flex-direction:column;gap:10px;margin:12px 0;padding-left:58px;position:relative;}
-.slot .heure{position:absolute;left:0;top:0;font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:2px;color:var(--red);line-height:1;white-space:nowrap;padding-top:13px;}
+.slot .heure{position:absolute;left:0;top:0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:19px;letter-spacing:2px;color:var(--accent);line-height:1;white-space:nowrap;padding-top:13px;}
 .options{display:flex;flex-wrap:wrap;gap:10px;}
 .option{flex:1 1 260px;position:relative;border:1px solid var(--border);background:var(--surface);border-radius:3px;padding:12px 14px 10px;cursor:pointer;transition:border-color .12s,background .12s,box-shadow .15s;}
-.option:hover{border-color:#4a3e3e;background:var(--surface2);}
+.option:hover{border-color:#8a6e43;background:var(--surface2);}
 .option::before{content:"";display:block;position:absolute;top:0;left:0;right:0;height:3px;border-radius:3px 3px 0 0;background:var(--border);}
 .option[data-scene="dave"]::before{background:var(--scene-dave);}
 .option[data-scene="bruce"]::before{background:var(--scene-bruce);}
 .option[data-scene="massey"]::before{background:var(--scene-massey);}
 .option[data-scene="supo"]::before{background:var(--scene-supo);}
-.option strong{display:block;font-family:'Oswald',sans-serif;font-weight:700;font-size:15px;letter-spacing:1px;color:var(--white);text-transform:uppercase;}
+.option strong{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:1px;color:var(--white);text-transform:uppercase;}
 .option small{display:block;margin-top:4px;font-size:12px;color:var(--muted);letter-spacing:.5px;}
-.scene-tag{display:inline-block;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:1px 6px;border-radius:2px;margin-top:4px;}
+.scene-tag{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:1px 6px;border-radius:2px;margin-top:4px;}
 .option[data-scene="dave"] .scene-tag{background:var(--scene-dave-bg);color:#6aaff0;border:1px solid rgba(26,111,190,.3);}
 .option[data-scene="bruce"] .scene-tag{background:var(--scene-bruce-bg);color:#5dd492;border:1px solid rgba(42,158,90,.3);}
 .option[data-scene="massey"] .scene-tag{background:var(--scene-massey-bg);color:#c97ef0;border:1px solid rgba(155,63,200,.3);}
 .option[data-scene="supo"] .scene-tag{background:var(--scene-supo-bg);color:#e8a955;border:1px solid rgba(200,122,26,.3);}
-.option .time{font-size:11px;color:var(--red);letter-spacing:1px;}
+.option .time{font-size:11px;color:var(--accent);letter-spacing:1px;}
 .option input[type="radio"]{position:absolute;opacity:0;width:0;height:0;pointer-events:none;}
-.option:has(input:checked),.option.selected{border-color:var(--red);background:rgba(200,22,30,.06);box-shadow:0 0 0 1px rgba(200,22,30,.25) inset,0 4px 20px var(--red-glow);}
+.option:has(input:checked),.option.selected{border-color:var(--accent);background:rgba(230,152,44,.06);box-shadow:0 0 0 1px rgba(230,152,44,.25) inset,0 4px 20px var(--accent-glow);}
 .option[data-scene="dave"]:has(input:checked),.option[data-scene="dave"].selected{border-color:var(--scene-dave);background:var(--scene-dave-bg);box-shadow:0 0 14px rgba(26,111,190,.3);}
 .option[data-scene="bruce"]:has(input:checked),.option[data-scene="bruce"].selected{border-color:var(--scene-bruce);background:var(--scene-bruce-bg);box-shadow:0 0 14px rgba(42,158,90,.3);}
 .option[data-scene="massey"]:has(input:checked),.option[data-scene="massey"].selected{border-color:var(--scene-massey);background:var(--scene-massey-bg);box-shadow:0 0 14px rgba(155,63,200,.3);}
 .option[data-scene="supo"]:has(input:checked),.option[data-scene="supo"].selected{border-color:var(--scene-supo);background:var(--scene-supo-bg);box-shadow:0 0 14px rgba(200,122,26,.3);}
 .option:has(input:checked) strong,.option.selected strong{color:var(--white)!important;}
-.option:has(input:checked) small,.option.selected small{color:#b09080!important;}
+.option:has(input:checked) small,.option.selected small{color:#d8bf8e!important;}
 .option:has(input:checked) .time,.option.selected .time{color:var(--gold)!important;}
 .option-none{flex:0 0 90px;text-align:center;padding:12px 10px;}
 .option-none strong{font-size:13px;}
 .option-none small{display:none;}
 .option-none::before{display:none;}
 .option .ov-note{display:none;}
-.int-btn{display:inline-flex;align-items:center;margin-top:8px;padding:3px 9px;border-radius:10px;border:1px solid rgba(130,90,210,.25);background:transparent;color:rgba(150,110,230,.45);font-size:10px;letter-spacing:.5px;font-family:'Oswald',sans-serif;cursor:pointer;transition:all .2s;}
+.int-btn{display:inline-flex;align-items:center;margin-top:8px;padding:3px 9px;border-radius:10px;border:1px solid rgba(130,90,210,.25);background:transparent;color:rgba(150,110,230,.45);font-size:10px;letter-spacing:.5px;font-family:'Barlow Condensed',sans-serif;cursor:pointer;transition:all .2s;}
 .int-btn:hover{border-color:rgba(130,90,210,.7);color:rgba(160,120,240,.85);background:rgba(130,90,210,.1);}
 .int-btn.active{border-color:rgba(150,100,230,.85);color:#d8b8ff;background:rgba(100,60,190,.35);box-shadow:0 0 10px rgba(130,90,210,.25);}
 .option.selected .int-btn,.option:has(input:checked) .int-btn{visibility:hidden;pointer-events:none;}
-.int-badge{display:inline-block;margin-left:5px;font-size:10px;font-family:'Oswald',sans-serif;background:rgba(130,90,210,.2);color:rgba(180,140,255,.9);border:1px solid rgba(130,90,210,.35);border-radius:10px;padding:1px 6px;vertical-align:middle;letter-spacing:.5px;}
+.int-badge{display:inline-block;margin-left:5px;font-size:10px;font-family:'Barlow Condensed',sans-serif;background:rgba(130,90,210,.2);color:rgba(180,140,255,.9);border:1px solid rgba(130,90,210,.35);border-radius:10px;padding:1px 6px;vertical-align:middle;letter-spacing:.5px;}
 .validate-row{text-align:center;margin-top:48px;padding-top:24px;border-top:1px solid var(--border);}
 
 /* ── STICKY DAY HEADER ─────────────────────────────── */
@@ -161,30 +164,31 @@ button:active{transform:translateY(1px);}
   position:sticky;
   top:calc(var(--header-h,64px) + var(--choix-tabs-h,0px));
   z-index:50;
-  background:linear-gradient(180deg,#0e0c0c 0%,rgba(14,12,12,.97) 100%);
+  background:linear-gradient(180deg,#180d09 0%,rgba(34,20,15,.97) 100%);
   border-bottom:1px solid var(--border);
   padding:8px 20px 6px;
   margin:0 -20px;
   transition:box-shadow .2s;
 }
-.day-sticky.is-stuck{box-shadow:0 4px 24px rgba(0,0,0,.6),0 1px 0 var(--red);}
+.day-sticky.is-stuck{box-shadow:0 4px 24px rgba(0,0,0,.6),0 1px 0 var(--accent);}
 .day-sticky-inner{max-width:1060px;margin:0 auto;display:flex;align-items:center;gap:16px;}
-.day-sticky-name{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:5px;color:var(--white);text-transform:uppercase;line-height:1;text-shadow:0 0 16px var(--red-glow);white-space:nowrap;flex-shrink:0;}
+.day-sticky-name{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:22px;letter-spacing:5px;color:var(--white);text-transform:uppercase;line-height:1;text-shadow:0 0 16px var(--accent-glow);white-space:nowrap;flex-shrink:0;}
 .day-sticky-track{flex:1;height:3px;background:var(--border);border-radius:2px;overflow:hidden;}
-.day-sticky-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .3s ease;}
-.day-sticky-count{font-family:'Bebas Neue',sans-serif;font-size:16px;color:var(--muted);white-space:nowrap;flex-shrink:0;}
+.day-sticky-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .3s ease;}
+.day-sticky-count{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;color:var(--muted);white-space:nowrap;flex-shrink:0;}
 
 /* ── ONGLETS JOURS CHOIX ─────────────────────────── */
-#choix-day-tabs{position:sticky;top:var(--header-h,64px);z-index:60;background:linear-gradient(180deg,#0e0c0c 0%,rgba(14,12,12,.97) 100%);border-bottom:1px solid var(--border);padding:7px 20px;margin:0 -20px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;}
+#choix-day-tabs{position:sticky;top:var(--header-h,64px);z-index:60;background:linear-gradient(180deg,#180d09 0%,rgba(34,20,15,.97) 100%);border-bottom:1px solid var(--border);padding:7px 20px;margin:0 -20px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;}
 #choix-day-tabs::-webkit-scrollbar{display:none;}
-.choix-day-tab{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);background:transparent;padding:4px 16px;border-radius:2px;cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s,background .15s;flex-shrink:0;display:flex;align-items:center;gap:6px;}
-.choix-day-tab.active{color:var(--red);border-color:var(--red);background:rgba(200,22,30,.08);}
+.choix-day-tab{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);background:transparent;padding:4px 16px;border-radius:2px;cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s,background .15s;flex-shrink:0;display:flex;align-items:center;gap:6px;}
+.choix-day-tab.active{color:var(--accent);border-color:var(--accent);background:rgba(230,152,44,.08);}
 .choix-day-tab:not(.active):hover{color:var(--white);border-color:var(--white);}
 .lineup-days{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;}
-.lineup-day{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:8px 12px;background:none;border:1px solid var(--border);border-radius:2px;color:var(--muted);cursor:pointer;}
-.lineup-style{display:block;margin-top:2px;font-family:'Roboto Condensed',sans-serif;font-size:12px;letter-spacing:.5px;color:var(--muted);text-transform:none;}
+.lineup-day{font-weight:600;box-shadow:none;font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:8px 12px;background:none;border:1px solid var(--border);border-radius:99px;color:var(--muted);cursor:pointer;}
+.lineup-nom{font-weight:400;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.lineup-style{display:block;margin-top:2px;font-family:'Barlow',sans-serif;font-size:12px;letter-spacing:.5px;color:var(--muted);text-transform:none;}
 .lineup-day small{font-size:10px;opacity:.7;}
-.lineup-day.active{color:var(--white);border-color:var(--red);background:var(--red);}
+.lineup-day.active{color:var(--ink);border-color:var(--accent);background:var(--accent);}
 .tab-del{font-size:15px;opacity:.55;line-height:1;margin-left:2px;transition:opacity .15s;}
 .tab-del:hover{opacity:1;}
 /* ── JOUR RÉDUCTIBLE ─────────────────────────────── */
@@ -196,55 +200,55 @@ button:active{transform:translateY(1px);}
 
 /* ── COUNTDOWN PRÉ-FESTIVAL ────────────────────────── */
 .live-countdown-wrap{text-align:center;padding:40px 20px 32px;}
-.live-countdown-label{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--muted);margin-bottom:24px;}
+.live-countdown-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--muted);margin-bottom:24px;}
 .live-countdown-digits{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;}
 .live-cd-unit{display:flex;flex-direction:column;align-items:center;gap:4px;}
-.live-cd-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,10vw,88px);color:var(--white);letter-spacing:4px;line-height:1;text-shadow:0 0 32px var(--red-glow);}
-.live-cd-num-days{color:var(--red2);text-shadow:0 0 32px var(--red-glow);}
-.live-cd-sep{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,8vw,72px);color:var(--red);line-height:1;padding-top:4px;}
-.live-cd-lbl{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);}
-.live-countdown-date{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:6px;color:var(--muted);margin-top:24px;}
+.live-cd-num{font-family:var(--titre);font-size:clamp(48px,10vw,88px);color:var(--white);letter-spacing:4px;line-height:1;text-shadow:0 0 32px var(--accent-glow);}
+.live-cd-num-days{color:var(--accent2);text-shadow:0 0 32px var(--accent-glow);}
+.live-cd-sep{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:clamp(40px,8vw,72px);color:var(--accent);line-height:1;padding-top:4px;}
+.live-cd-lbl{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);}
+.live-countdown-date{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:20px;letter-spacing:6px;color:var(--muted);margin-top:24px;}
 
 /* ── PANNEAU DEV LIVE ──────────────────────────────── */
 .live-dev-panel{
   position:fixed;bottom:20px;right:20px;z-index:300;
-  background:#0e0c0c;border:1px solid var(--gold);border-radius:4px;
+  background:#180d09;border:1px solid var(--gold);border-radius:4px;
   padding:16px 18px;min-width:260px;
   box-shadow:0 4px 24px rgba(0,0,0,.8);
   display:none;
 }
 .live-dev-panel.visible{display:block;}
-.live-dev-title{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.live-dev-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
 .live-dev-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
-.live-dev-row label{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:1px;color:var(--muted);min-width:50px;}
-.live-dev-row select,.live-dev-row input{flex:1;background:#1a1616;border:1px solid var(--border);color:var(--text);font-family:'Roboto Condensed',sans-serif;font-size:13px;padding:4px 8px;border-radius:2px;}
+.live-dev-row label{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:1px;color:var(--muted);min-width:50px;}
+.live-dev-row select,.live-dev-row input{flex:1;background:#180d09;border:1px solid var(--border);color:var(--text);font-family:'Barlow',sans-serif;font-size:13px;padding:4px 8px;border-radius:2px;}
 .live-dev-row select:focus,.live-dev-row input:focus{outline:1px solid var(--gold);border-color:var(--gold);}
-.live-dev-apply{width:100%;margin-top:4px;font-size:14px;letter-spacing:2px;padding:8px;background:rgba(200,150,42,.15);color:var(--gold);border:1px solid rgba(200,150,42,.4);}
-.live-dev-apply:hover{background:rgba(200,150,42,.25);}
+.live-dev-apply{width:100%;margin-top:4px;font-size:14px;letter-spacing:2px;padding:8px;background:rgba(227,198,90,.15);color:var(--gold);border:1px solid rgba(227,198,90,.4);}
+.live-dev-apply:hover{background:rgba(227,198,90,.25);}
 .live-dev-reset{width:100%;margin-top:6px;font-size:12px;letter-spacing:1px;padding:6px;background:transparent;color:var(--muted);border:1px solid var(--border);box-shadow:none;}
 .live-dev-reset:hover{color:var(--text);border-color:var(--muted);}
-.live-dev-info{font-size:11px;color:var(--gold);opacity:.8;margin:4px 0 6px;min-height:14px;font-family:'Oswald',sans-serif;letter-spacing:1px;}
+.live-dev-info{font-size:11px;color:var(--gold);opacity:.8;margin:4px 0 6px;min-height:14px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;}
 .live-dev-indicator{
   position:fixed;top:calc(var(--header-h,64px) + 8px);right:12px;z-index:200;
-  background:rgba(200,150,42,.12);border:1px solid rgba(200,150,42,.4);
+  background:rgba(227,198,90,.12);border:1px solid rgba(227,198,90,.4);
   border-radius:2px;padding:3px 10px;
-  font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;
   color:var(--gold);display:none;
 }
 .live-dev-indicator.visible{display:block;}
 
 /* ── ÉCRAN 3 : RUNNING ORDER ── */
-.ro-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,7vw,72px);letter-spacing:8px;color:var(--white);line-height:1;margin:0 0 4px;text-shadow:0 0 40px var(--red-glow);}
-.ro-title span{color:var(--red);}
-.ro-sub{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:20px;}
+.ro-title{font-family:var(--titre);font-size:clamp(36px,7vw,72px);letter-spacing:2px;color:var(--white);line-height:1;margin:0 0 4px;text-shadow:0 0 40px var(--accent-glow);}
+.ro-title span{color:var(--accent);}
+.ro-sub{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:20px;}
 .ro-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;}
-.jour-titre{font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,4vw,42px);letter-spacing:6px;color:var(--white);margin:40px 0 12px;text-transform:uppercase;padding-left:14px;border-left:3px solid var(--red);text-shadow:0 0 20px var(--red-glow);}
-table{width:100%;border-collapse:collapse;background:var(--surface);border-radius:3px;overflow:hidden;font-family:'Roboto Condensed',sans-serif;font-size:13px;border:1px solid var(--border);}
-th{background:linear-gradient(90deg,rgba(200,22,30,.85),rgba(150,16,22,.85));color:var(--white);font-family:'Oswald',sans-serif;font-weight:600;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:10px;border-bottom:1px solid rgba(200,22,30,.4);text-align:left;}
-td{border:1px solid #231f1f;padding:9px 10px;vertical-align:middle;}
+.jour-titre{font-family:var(--titre);font-size:clamp(26px,4vw,42px);letter-spacing:6px;color:var(--white);margin:40px 0 12px;text-transform:uppercase;padding-left:14px;border-left:3px solid var(--accent);text-shadow:0 0 20px var(--accent-glow);}
+table{width:100%;border-collapse:collapse;background:var(--surface);border-radius:3px;overflow:hidden;font-family:'Barlow',sans-serif;font-size:13px;border:1px solid var(--border);}
+th{background:linear-gradient(90deg,#96301f,#6f2316);color:var(--white);font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:10px;border-bottom:1px solid rgba(230,152,44,.4);text-align:left;}
+td{border:1px solid #4b3c23;padding:9px 10px;vertical-align:middle;}
 tr:hover td{background:var(--surface2);}
 .nowrap{white-space:nowrap;}
-.scene-pill{display:inline-block;padding:2px 8px;border-radius:2px;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:1px;}
+.scene-pill{display:inline-block;padding:2px 8px;border-radius:2px;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:1px;}
 .scene-pill.dave{background:var(--scene-dave-bg);color:#6aaff0;border:1px solid rgba(26,111,190,.3);}
 .scene-pill.bruce{background:var(--scene-bruce-bg);color:#5dd492;border:1px solid rgba(42,158,90,.3);}
 .scene-pill.massey{background:var(--scene-massey-bg);color:#c97ef0;border:1px solid rgba(155,63,200,.3);}
@@ -252,41 +256,41 @@ tr:hover td{background:var(--surface2);}
 
 /* ── ÉCRAN 4 : LIVE ── */
 .live-clock-wrap{text-align:center;margin-bottom:28px;}
-.live-clock{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,12vw,100px);color:var(--white);letter-spacing:6px;line-height:1;text-shadow:0 0 40px var(--red-glow);}
-.live-date{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-top:4px;}
-.live-now{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--red);border-radius:4px;padding:20px 24px 18px;margin-bottom:20px;box-shadow:0 8px 40px rgba(0,0,0,.5);}
-.live-now-label{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.live-clock{font-family:var(--titre);font-size:clamp(52px,12vw,100px);color:var(--white);letter-spacing:6px;line-height:1;text-shadow:0 0 40px var(--accent-glow);}
+.live-date{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-top:4px;}
+.live-now{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--accent);border-radius:4px;padding:20px 24px 18px;margin-bottom:20px;box-shadow:0 8px 40px rgba(0,0,0,.5);}
+.live-now-label{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;display:flex;align-items:center;gap:6px;}
 .live-pulse{width:7px;height:7px;border-radius:50%;background:var(--red);animation:livePulse 1.2s ease-in-out infinite;}
-@keyframes livePulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(200,22,30,.5);}50%{opacity:.7;box-shadow:0 0 0 6px rgba(200,22,30,0);}}
-.live-now-artist{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,5vw,52px);letter-spacing:4px;color:var(--white);line-height:1;}
-.live-now-meta{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:1px;color:var(--muted);margin-top:4px;}
-.live-scene-badge{display:inline-block;padding:2px 8px;border-radius:2px;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:1px;margin-left:8px;vertical-align:middle;}
+@keyframes livePulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(230,152,44,.5);}50%{opacity:.7;box-shadow:0 0 0 6px rgba(230,152,44,0);}}
+.live-now-artist{font-family:var(--titre);font-size:clamp(28px,5vw,52px);letter-spacing:4px;color:var(--white);line-height:1;}
+.live-now-meta{font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:1px;color:var(--muted);margin-top:4px;}
+.live-scene-badge{display:inline-block;padding:2px 8px;border-radius:2px;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:1px;margin-left:8px;vertical-align:middle;}
 .live-scene-badge.dave{background:var(--scene-dave-bg);color:#6aaff0;border:1px solid rgba(26,111,190,.3);}
 .live-scene-badge.bruce{background:var(--scene-bruce-bg);color:#5dd492;border:1px solid rgba(42,158,90,.3);}
 .live-scene-badge.massey{background:var(--scene-massey-bg);color:#c97ef0;border:1px solid rgba(155,63,200,.3);}
 .live-scene-badge.supo{background:var(--scene-supo-bg);color:#e8a955;border:1px solid rgba(200,122,26,.3);}
 .live-set-bar-wrap{margin-top:14px;}
-.live-set-bar-labels{display:flex;justify-content:space-between;font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:2px;color:var(--muted);margin-bottom:5px;}
+.live-set-bar-labels{display:flex;justify-content:space-between;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;letter-spacing:2px;color:var(--muted);margin-bottom:5px;}
 .live-set-bar-track{height:6px;background:var(--border);border-radius:3px;overflow:hidden;}
-.live-set-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--red),var(--gold));transition:width 10s linear;}
-.live-set-remaining{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px;color:var(--gold);margin-top:5px;text-align:right;}
-.live-next-title{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin:28px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+.live-set-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width 10s linear;}
+.live-set-remaining{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:2px;color:var(--gold);margin-top:5px;text-align:right;}
+.live-next-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin:28px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border);}
 .live-next-list{display:flex;flex-direction:column;gap:10px;}
 .live-next-card{display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:12px 16px;}
 .live-next-card.dave{border-left:3px solid var(--scene-dave);}
 .live-next-card.bruce{border-left:3px solid var(--scene-bruce);}
 .live-next-card.massey{border-left:3px solid var(--scene-massey);}
 .live-next-card.supo{border-left:3px solid var(--scene-supo);}
-.next-countdown{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;color:var(--gold);min-width:58px;text-align:center;flex-shrink:0;}
-.next-countdown small{display:block;font-size:10px;color:var(--muted);letter-spacing:2px;font-family:'Oswald',sans-serif;}
+.next-countdown{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:28px;letter-spacing:2px;color:var(--gold);min-width:58px;text-align:center;flex-shrink:0;}
+.next-countdown small{display:block;font-size:10px;color:var(--muted);letter-spacing:2px;font-family:'Barlow Condensed',sans-serif;}
 .next-info{flex:1;}
-.next-artist{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;letter-spacing:1px;color:var(--white);text-transform:uppercase;}
+.next-artist{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;letter-spacing:1px;color:var(--white);text-transform:uppercase;}
 .next-meta{font-size:12px;color:var(--muted);margin-top:2px;}
-.next-time{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;color:var(--muted);flex-shrink:0;}
-.live-gap{text-align:center;padding:32px 20px;font-family:'Oswald',sans-serif;letter-spacing:2px;color:var(--muted);}
-.live-gap strong{display:block;font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--text);letter-spacing:4px;}
-.live-end{text-align:center;padding:48px 20px;font-family:'Oswald',sans-serif;letter-spacing:2px;color:var(--muted);}
-.live-end strong{display:block;font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--text);letter-spacing:4px;margin-bottom:10px;}
+.next-time{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:2px;color:var(--muted);flex-shrink:0;}
+.live-gap{text-align:center;padding:32px 20px;font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;color:var(--muted);}
+.live-gap strong{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:28px;color:var(--text);letter-spacing:4px;}
+.live-end{text-align:center;padding:48px 20px;font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;color:var(--muted);}
+.live-end strong{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:36px;color:var(--text);letter-spacing:4px;margin-bottom:10px;}
 
 /* ── FLIP CARDS ─────────────────────────────────────── */
 .flip-face{backface-visibility:hidden;-webkit-backface-visibility:hidden;}
@@ -305,31 +309,31 @@ tr:hover td{background:var(--surface2);}
   display:flex;flex-direction:column;justify-content:center;
 }
 /* RO accordion table */
-.ro-screen-table{width:100%;border-collapse:collapse;margin-top:12px;font-family:'Roboto Condensed',sans-serif;font-size:13px;}
-.ro-screen-table th{font-family:'Oswald',sans-serif;font-weight:600;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:10px;color:var(--white);background:linear-gradient(90deg,rgba(200,22,30,.85),rgba(150,16,22,.85));border:none;border-bottom:1px solid rgba(200,22,30,.4);text-align:left;}
-.ro-screen-table td{padding:9px 10px;border:none;border-bottom:1px solid #231f1f;color:var(--white);vertical-align:middle;}
+.ro-screen-table{width:100%;border-collapse:collapse;margin-top:12px;font-family:'Barlow',sans-serif;font-size:13px;}
+.ro-screen-table th{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:10px;color:var(--white);background:linear-gradient(90deg,#96301f,#6f2316);border:none;border-bottom:1px solid rgba(230,152,44,.4);text-align:left;}
+.ro-screen-table td{padding:9px 10px;border:none;border-bottom:1px solid #4b3c23;color:var(--white);vertical-align:middle;}
 .ro-concert-row:hover td{background:rgba(255,255,255,.03);}
 .ro-concert-row.expanded td{background:rgba(130,90,210,.08);}
 .ro-detail-row{display:none;}
 .ro-detail-row.open{display:table-row;}
 .ro-detail-item{display:flex;align-items:center;padding:8px 10px;background:linear-gradient(135deg,rgba(21,14,42,.9),rgba(14,10,30,.9));border-top:1px solid rgba(130,90,210,.15);}
-.ro-detail-time{flex:0 0 9%;font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:1px;color:rgba(150,100,230,.8);}
+.ro-detail-time{flex:0 0 9%;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;letter-spacing:1px;color:rgba(150,100,230,.8);}
 .ro-detail-fin{flex:0 0 9%;font-size:11px;color:rgba(150,100,230,.45);}
-.ro-detail-name{flex:1;font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1px;color:var(--white);}
+.ro-detail-name{flex:1;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:1px;color:var(--white);}
 .ro-detail-scene{flex:0 0 26%;}
 .ro-detail-style{flex:0 0 24%;font-size:12px;color:rgba(200,170,255,.5);}
 
 /* ── ÉCRAN PARTAGE ─────────────────────────────────── */
-.share-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,7vw,68px);letter-spacing:8px;color:var(--white);line-height:1;margin:0 0 4px;text-shadow:0 0 40px var(--red-glow);}
-.share-sub{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:32px;}
+.share-title{font-family:var(--titre);font-size:clamp(36px,7vw,68px);letter-spacing:2px;color:var(--white);line-height:1;margin:0 0 4px;text-shadow:0 0 40px var(--accent-glow);}
+.share-sub{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:32px;}
 
 .share-section{background:var(--surface);border:1px solid var(--border);border-radius:4px;margin-bottom:20px;overflow:hidden;}
-.share-section-title{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);padding:12px 18px;border-bottom:1px solid var(--border);background:var(--surface2);}
+.share-section-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);padding:12px 18px;border-bottom:1px solid var(--border);background:var(--surface2);}
 .share-section-body{padding:18px;}
 
 .share-code-area{
-  width:100%;min-height:72px;background:#0d0b0b;border:1px solid var(--border);
-  border-radius:3px;color:var(--gold);font-family:'Roboto Condensed',monospace;
+  width:100%;min-height:72px;background:#180d09;border:1px solid var(--border);
+  border-radius:3px;color:var(--gold);font-family:'Barlow',monospace;
   font-size:12px;padding:10px 12px;resize:none;letter-spacing:.5px;
   word-break:break-all;line-height:1.4;
 }
@@ -339,13 +343,13 @@ tr:hover td{background:var(--surface2);}
 .share-import-row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;}
 .share-input{
   background:var(--surface2);border:1px solid var(--border);
-  color:var(--text);font-family:'Roboto Condensed',sans-serif;font-size:14px;
+  color:var(--text);font-family:'Barlow',sans-serif;font-size:14px;
   padding:10px 14px;border-radius:3px;flex-shrink:0;
 }
-.share-input:focus{outline:1px solid var(--red);border-color:var(--red);}
+.share-input:focus{outline:1px solid var(--accent);border-color:var(--accent);}
 .share-input-code{flex:1;min-width:200px;font-size:12px;letter-spacing:.3px;}
 #amiNom{width:160px;}
-.share-error{color:#e88;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:1px;margin-top:8px;}
+.share-error{color:#e88;font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:1px;margin-top:8px;}
 
 /* Panneau repliable export/import */
 .share-tools-wrap{margin-top:32px;border:1px solid var(--border);border-radius:4px;overflow:hidden;}
@@ -353,7 +357,7 @@ tr:hover td{background:var(--surface2);}
   width:100%;display:flex;justify-content:space-between;align-items:center;
   background:var(--surface2);border:none;border-radius:0;box-shadow:none;
   padding:14px 18px;cursor:pointer;
-  font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;
   color:var(--muted);transition:color .15s,background .15s;
 }
 .share-tools-toggle:hover{background:var(--surface);color:var(--text);}
@@ -368,7 +372,7 @@ tr:hover td{background:var(--surface2);}
 .ami-chip{
   display:flex;align-items:center;gap:8px;
   padding:8px 14px;border-radius:3px;border:1px solid;
-  font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:1px;
+  font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:1px;
   cursor:pointer;transition:opacity .15s;
 }
 .ami-chip.active{opacity:1;}
@@ -385,47 +389,47 @@ tr:hover td{background:var(--surface2);}
 /* Onglets comparison */
 .share-compare-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;}
 .share-tab{
-  font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;
   padding:5px 14px;border:1px solid var(--border);border-radius:2px;cursor:pointer;
   background:transparent;color:var(--muted);transition:all .15s;box-shadow:none;
 }
 .share-tab.active{color:var(--white);border-color:currentColor;}
 
 /* Tableau de comparaison */
-.compare-day-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,4vw,40px);letter-spacing:6px;color:var(--white);margin:32px 0 12px;padding-left:14px;border-left:3px solid var(--red);}
-.compare-table{width:100%;border-collapse:collapse;font-family:'Roboto Condensed',sans-serif;font-size:13px;margin-bottom:8px;}
+.compare-day-title{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:clamp(24px,4vw,40px);letter-spacing:6px;color:var(--white);margin:32px 0 12px;padding-left:14px;border-left:3px solid var(--accent);}
+.compare-table{width:100%;border-collapse:collapse;font-family:'Barlow',sans-serif;font-size:13px;margin-bottom:8px;}
 .compare-table th{
-  background:linear-gradient(90deg,rgba(200,22,30,.85),rgba(150,16,22,.85));
-  color:var(--white);font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;
-  text-transform:uppercase;padding:8px 10px;text-align:left;border-bottom:1px solid rgba(200,22,30,.4);
+  background:linear-gradient(90deg,#96301f,#6f2316);
+  color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;padding:8px 10px;text-align:left;border-bottom:1px solid rgba(230,152,44,.4);
 }
-.compare-table td{border:1px solid #231f1f;padding:8px 10px;vertical-align:middle;}
+.compare-table td{border:1px solid #4b3c23;padding:8px 10px;vertical-align:middle;}
 .compare-table tr:hover td{background:var(--surface2);}
-.compare-table .time-col{white-space:nowrap;color:var(--red);font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1px;}
+.compare-table .time-col{white-space:nowrap;color:var(--accent);font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;letter-spacing:1px;}
 
 /* Cellules de comparaison */
 .cmp-cell{border-radius:2px;padding:4px 8px;display:inline-block;width:100%;box-sizing:border-box;}
 .cmp-match{background:rgba(42,158,90,.15);border:1px solid rgba(42,158,90,.35);color:#5dd492;}
-.cmp-diff{background:rgba(200,22,30,.08);border:1px solid rgba(200,22,30,.25);color:var(--text);}
+.cmp-diff{background:rgba(212,55,36,.14);border:1px solid rgba(212,55,36,.45);color:var(--text);}
 .cmp-none{color:var(--muted);font-style:italic;}
 .pause-row td{background:rgba(255,255,255,0.03);}
 .cmp-icon{margin-right:5px;font-size:10px;}
 
 /* Légende corrélation */
 .compare-legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px;}
-.compare-legend-item{display:flex;align-items:center;gap:6px;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:1px;color:var(--muted);}
+.compare-legend-item{display:flex;align-items:center;gap:6px;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:1px;color:var(--muted);}
 .compare-legend-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0;}
 
 /* Stats corrélation */
 .compare-stats{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:28px;}
 .compare-stat{background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:12px 18px;text-align:center;flex:1;min-width:100px;}
-.compare-stat-num{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:3px;line-height:1;}
-.compare-stat-lbl{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:2px;}
+.compare-stat-num{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:36px;letter-spacing:3px;line-height:1;}
+.compare-stat-lbl{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:2px;}
 
 /* PDF */
 body.pdf-mode{background:#fff;color:#111;}
-body.pdf-mode table{background:#fff;border-color:#c8161e;}
-body.pdf-mode th{background:#c8161e;color:#fff;}
+body.pdf-mode table{background:#fff;border-color:#d43724;}
+body.pdf-mode th{background:#d43724;color:#fff;}
 body.pdf-mode td{background:#fff;border-color:#ddd;}
 body.pdf-mode .scene-pill{color:#333!important;background:#f0f0f0!important;border-color:#ccc!important;}
 body.pdf-mode .jour-section{width:100%!important;max-width:100%!important;}
@@ -438,13 +442,22 @@ body.pdf-mode .ro-detail-row{display:none!important;}
 .hidden{display:none!important;}
 ::-webkit-scrollbar{width:6px;}
 ::-webkit-scrollbar-track{background:var(--bg);}
-::-webkit-scrollbar-thumb{background:#3a2f2f;border-radius:3px;}
+::-webkit-scrollbar-thumb{background:#5a4830;border-radius:3px;}
 @media(max-width:680px){
   .slot{padding-left:0;}
   .slot .heure{position:static;padding-top:0;margin-bottom:8px;font-size:18px;}
   main{padding:20px 14px 40px;}
   .day-grid{grid-template-columns:1fr;}
   .next-countdown{font-size:22px;min-width:44px;}
+  .header-nav{gap:5px;}
+  .nav-btn{padding:6px 8px;letter-spacing:1px;font-size:12px;white-space:nowrap;}
+  .festival-sub{letter-spacing:2px;}
+  .live-countdown-wrap{padding:40px 0 32px;}
+  .live-countdown-digits{gap:8px;flex-wrap:nowrap;}
+  .live-cd-num{font-size:clamp(34px,11vw,64px);letter-spacing:1px;}
+  .live-cd-sep{font-size:clamp(26px,8vw,48px);}
+  .ro-screen-table{font-family:'Barlow Condensed',sans-serif;}
+  .ro-screen-table th,.ro-screen-table td{padding:9px 6px;letter-spacing:.5px;}
 }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -454,7 +467,7 @@ body.pdf-mode .ro-detail-row{display:none!important;}
 
 <header class="site-header">
   <div class="festival-name"><span>MOTOCULTOR</span> FESTIVAL</div>
-  <div class="festival-sub">13 — 14 — 15 — 16 Août 2026 &nbsp;|&nbsp; Carhaix · Bretagne</div>
+  <div class="festival-sub">19 — 20 — 21 — 22 Août 2027 &nbsp;|&nbsp; Carhaix · Bretagne</div>
   <div class="header-nav hidden" id="headerNav">
     <button class="nav-btn active" onclick="goTo('ro')">Running Order</button>
     <button class="nav-btn" onclick="goTo('share')">Partage</button>
@@ -470,13 +483,13 @@ body.pdf-mode .ro-detail-row{display:none!important;}
   <div class="screen active" id="screen-jours">
     <div class="setup-card">
       <div class="setup-title">Running <span>Order</span></div>
-      <div class="setup-sub">Motocultor 2026 · Carhaix</div>
+      <div class="setup-sub">Motocultor 2027 · Carhaix</div>
       <div class="setup-label">Quels jours fais-tu le festival ?</div>
       <div class="day-grid">
-        <label class="day-toggle"><input type="checkbox" value="JEUDI" checked><span class="dtc"></span>JEUDI <span class="day-date">13 août</span></label>
-        <label class="day-toggle"><input type="checkbox" value="VENDREDI" checked><span class="dtc"></span>VENDREDI <span class="day-date">14 août</span></label>
-        <label class="day-toggle"><input type="checkbox" value="SAMEDI" checked><span class="dtc"></span>SAMEDI <span class="day-date">15 août</span></label>
-        <label class="day-toggle"><input type="checkbox" value="DIMANCHE" checked><span class="dtc"></span>DIMANCHE <span class="day-date">16 août</span></label>
+        <label class="day-toggle"><input type="checkbox" value="JEUDI" checked><span class="dtc"></span>JEUDI <span class="day-date">19 août</span></label>
+        <label class="day-toggle"><input type="checkbox" value="VENDREDI" checked><span class="dtc"></span>VENDREDI <span class="day-date">20 août</span></label>
+        <label class="day-toggle"><input type="checkbox" value="SAMEDI" checked><span class="dtc"></span>SAMEDI <span class="day-date">21 août</span></label>
+        <label class="day-toggle"><input type="checkbox" value="DIMANCHE" checked><span class="dtc"></span>DIMANCHE <span class="day-date">22 août</span></label>
       </div>
       <button id="btnStart">Choisir mes concerts →</button>
     </div>
@@ -502,7 +515,7 @@ body.pdf-mode .ro-detail-row{display:none!important;}
   <!-- ÉCRAN 3 : RUNNING ORDER -->
   <div class="screen" id="screen-ro">
     <div class="ro-title">Running <span>Order</span></div>
-    <div class="ro-sub">Motocultor 2026 · Ta programmation personnelle</div>
+    <div class="ro-sub">Motocultor 2027 · Ta programmation personnelle</div>
     <div class="ro-actions">
       <button onclick="genererPDF()">Télécharger en PDF</button>
       <button class="btn-ghost" onclick="goTo('choix')">Modifier mes choix</button>
@@ -527,6 +540,8 @@ body.pdf-mode .ro-detail-row{display:none!important;}
   <div class="screen" id="screen-share">
     <div class="share-title">Partage</div>
     <div class="share-sub">Échange ta running order</div>
+
+    <div id="shareVide" class="hidden"></div>
 
     <!-- CHIPS AMIS -->
     <div id="amisList" class="share-amis-list"></div>
@@ -586,7 +601,7 @@ body.pdf-mode .ro-detail-row{display:none!important;}
   <div class="live-dev-title">Simulation Live</div>
   <div class="live-dev-row">
     <label>Date</label>
-    <input type="date" id="devDate" value="2026-08-13">
+    <input type="date" id="devDate" value="2027-08-19">
   </div>
   <div class="live-dev-row">
     <label>Heure</label>
@@ -599,71 +614,16 @@ body.pdf-mode .ro-detail-row{display:none!important;}
 
 <script>
 /* ════ DONNÉES ════════════════════════════════════════ */
+// Horaires 2027 pas encore publiés : à remplir quand le Motocultor les annonce.
+// Tant que c'est vide, l'app démarre sur le Line-up. Format d'un créneau :
+//   { heure:"15h15", artistes:[{nom:"GROUPE",style:"Genre / Genre",scene:"Dave Mustage",fin:"16h00"}, ...]},
 const donneesFestival = {
-  "DIMANCHE": [
-    { heure:"00h10", artistes:[{nom:"ARCH ENEMY",style:"Melodic Death Metal",scene:"Dave Mustage",fin:"01h10"},{nom:"WARNING",style:"Doom Metal / Traditional Doom",scene:"Bruce Dickinscene",fin:"01h10"}]},
-    { heure:"11h45", artistes:[{nom:"HOLY MOTHER",style:"Heavy Metal / Hard Rock",scene:"Dave Mustage",fin:"12h25"},{nom:"LES HOMMES CRABES",style:"Post Grunge",scene:"Bruce Dickinscene",fin:"12h25"}]},
-    { heure:"12h25", artistes:[{nom:"EYES",style:"Hardcore",scene:"Massey Ferguscène",fin:"13h05"},{nom:"INTERNAL BLEEDING",style:"Slam Death Metal",scene:"Supositor Stage",fin:"13h05"}]},
-    { heure:"13h05", artistes:[{nom:"JOOLS",style:"Noise Rock / Post-Hardcore",scene:"Dave Mustage",fin:"13h45"},{nom:"MODDER",style:"Sludge Metal / Doom Metal",scene:"Bruce Dickinscene",fin:"13h45"}]},
-    { heure:"13h45", artistes:[{nom:"HERETOIR",style:"Post-Black Metal / Blackgaze",scene:"Massey Ferguscène",fin:"14h25"},{nom:"HEAVY // HITTER",style:"Beatdown Hardcore / Deathcore",scene:"Supositor Stage",fin:"14h25"}]},
-    { heure:"14h30", artistes:[{nom:"KILLERS",style:"Heavy Metal",scene:"Dave Mustage",fin:"15h10"},{nom:"RED SUN ATACAMA",style:"Rock",scene:"Bruce Dickinscene",fin:"15h10"}]},
-    { heure:"15h15", artistes:[{nom:"PAIN MAGAZINE",style:"Post-Hardcore / Industrial Techno",scene:"Massey Ferguscène",fin:"16h00"},{nom:"CRYPTOPSY",style:"Technical Brutal Death Metal",scene:"Supositor Stage",fin:"16h00"}]},
-    { heure:"16h05", artistes:[{nom:"FIT FOR AN AUTOPSY",style:"Deathcore / Progressive Deathcore",scene:"Dave Mustage",fin:"16h50"},{nom:"WORMSAND",style:"Sludge Metal / Grunge",scene:"Bruce Dickinscene",fin:"16h50"}]},
-    { heure:"16h55", artistes:[{nom:"JOHN CXNNOR",style:"Industrial Doom Rave",scene:"Massey Ferguscène",fin:"17h45"},{nom:"SIGNS OF THE SWARM",style:"Deathcore / Slamming Deathcore",scene:"Supositor Stage",fin:"17h45"}]},
-    { heure:"17h50", artistes:[{nom:"KIM DRACULA",style:"Trap Metal / Nu Metal",scene:"Dave Mustage",fin:"18h40"},{nom:"CASTLE RAT",style:"Occult Doom Metal / Heavy Doom Rock",scene:"Bruce Dickinscene",fin:"18h40"}]},
-    { heure:"18h45", artistes:[{nom:"VOIVOD",style:"Progressive Thrash Metal / Sci-Fi Metal",scene:"Massey Ferguscène",fin:"19h35"},{nom:"WITCH CLUB SATAN",style:"Black Metal",scene:"Supositor Stage",fin:"19h35"}]},
-    { heure:"19h40", artistes:[{nom:"AIRBOURNE",style:"Hard Rock / Heavy Rock",scene:"Dave Mustage",fin:"20h40"},{nom:"MONKEYS ON MARS",style:"Stoner Rock / Psychedelic Rock",scene:"Bruce Dickinscene",fin:"20h40"}]},
-    { heure:"20h45", artistes:[{nom:"DEAFHEAVEN",style:"Blackgaze / Post-Black Metal",scene:"Massey Ferguscène",fin:"21h35"},{nom:"VADER",style:"Death Metal / Thrash Metal",scene:"Supositor Stage",fin:"21h35"}]},
-    { heure:"21h40", artistes:[{nom:"JUDAS PRIEST",style:"Heavy metal",scene:"Dave Mustage",fin:"23h10"},{nom:"COLTAINE",style:"Post-Metal / Sludge",scene:"Bruce Dickinscene",fin:"23h10"}]},
-    { heure:"23h15", artistes:[{nom:"SHAÂRGHOT",style:"Industrial Metal / Electro-Industrial",scene:"Massey Ferguscène",fin:"00h05"},{nom:"SACRED REICH",style:"Thrash Metal",scene:"Supositor Stage",fin:"00h05"}]},
-  ],
-  "JEUDI": [
-    { heure:"00h30", artistes:[{nom:"OOMPH!",style:"Metal Industriel",scene:"Massey Ferguscène",fin:"01h30"},{nom:"MUNICIPAL WASTE",style:"Thrash Metal",scene:"Supositor Stage",fin:"01h30"}]},
-    { heure:"15h15", artistes:[{nom:"UNEARTH",style:"Metal Hardcore",scene:"Dave Mustage",fin:"16h00"},{nom:"FAUXX",style:"Metal Industriel",scene:"Bruce Dickinscene",fin:"16h00"}]},
-    { heure:"16h05", artistes:[{nom:"BATTLESNAKE",style:"Epic Metal",scene:"Massey Ferguscène",fin:"16h45"},{nom:"200 STAB WOUNDS",style:"Death Metal",scene:"Supositor Stage",fin:"16h45"}]},
-    { heure:"16h50", artistes:[{nom:"WOLFHEART",style:"Folk Metal / Death Metal",scene:"Dave Mustage",fin:"17h50"},{nom:"BRIEG GUERVENO",style:"Folk Rock",scene:"Bruce Dickinscene",fin:"17h50"}]},
-    { heure:"17h55", artistes:[{nom:"PILORI",style:"Blackened Hardcore",scene:"Massey Ferguscène",fin:"18h45"},{nom:"SANGUISUGABOGG",style:"Death Metal",scene:"Supositor Stage",fin:"18h45"}]},
-    { heure:"18h50", artistes:[{nom:"KITTIE",style:"Heavy Metal / Nu Metal",scene:"Dave Mustage",fin:"19h50"},{nom:"CELKILT X BAGAD AR MEILHOÙ GLAZ",style:"Rock Celtique",scene:"Bruce Dickinscene",fin:"19h50"}]},
-    { heure:"19h50", artistes:[{nom:"GAEREA",style:"Post Black Metal",scene:"Massey Ferguscène",fin:"20h50"},{nom:"BLOODBATH",style:"Death Metal",scene:"Supositor Stage",fin:"20h50"}]},
-    { heure:"20h55", artistes:[{nom:"GODSMACK",style:"Metal Alternatif",scene:"Dave Mustage",fin:"22h05"},{nom:"DENEZ PRIGENT",style:"Chant Traditionnel Breton",scene:"Bruce Dickinscene",fin:"22h05"}]},
-    { heure:"22h10", artistes:[{nom:"AMENRA",style:"Post Metal",scene:"Massey Ferguscène",fin:"23h10"},{nom:"DEATH ANGEL",style:"Thrash Metal",scene:"Supositor Stage",fin:"23h10"}]},
-    { heure:"23h15", artistes:[{nom:"PRIMUS",style:"Rock",scene:"Dave Mustage",fin:"00h25"},{nom:"KOMODRAG & THE MOUNODOR",style:"Rock / Heavy / Psych",scene:"Bruce Dickinscene",fin:"00h25"}]},
-  ],
-  "SAMEDI": [
-    { heure:"00h25", artistes:[{nom:"SIERRA VEINS",style:"Synthwave / EBM",scene:"Massey Ferguscène",fin:"01h25"},{nom:"OMNIUM GATHERUM",style:"Melodic Death Metal",scene:"Supositor Stage",fin:"01h25"}]},
-    { heure:"01h30", artistes:[{nom:"PERTURBATOR",style:"Darksynth / EBM",scene:"Dave Mustage",fin:"02h30"},{nom:"NANOWAR OF STEEL",style:"Heavy Metal",scene:"Bruce Dickinscene",fin:"02h30"}]},
-    { heure:"12h45", artistes:[{nom:"NECROWRETCH",style:"Blackened Death Metal / Death Metal",scene:"Dave Mustage",fin:"13h25"},{nom:"SHADY FAT KATS",style:"Pop Punk",scene:"Bruce Dickinscene",fin:"13h25"}]},
-    { heure:"13h30", artistes:[{nom:"BASAALT",style:"Alternative Metal",scene:"Massey Ferguscène",fin:"14h10"},{nom:"AORLHAC",style:"Black Metal / Folk Black Metal",scene:"Supositor Stage",fin:"14h10"}]},
-    { heure:"14h15", artistes:[{nom:"ASHEN",style:"Metalcore / Alternative Metal",scene:"Dave Mustage",fin:"14h55"},{nom:"MONDE DE MERDE",style:"Punk",scene:"Bruce Dickinscene",fin:"14h55"}]},
-    { heure:"15h00", artistes:[{nom:"BRUIT≤",style:"Post-Rock / Experimental Rock",scene:"Massey Ferguscène",fin:"15h40"},{nom:"RECTAL SMEGMA",style:"Goregrind / Grindcore",scene:"Supositor Stage",fin:"15h40"}]},
-    { heure:"15h45", artistes:[{nom:"ILL NIÑO",style:"Nu Metal / Alternative Metal",scene:"Dave Mustage",fin:"16h30"},{nom:"JETSEX",style:"Punk Rock / Punk Hardcore",scene:"Bruce Dickinscene",fin:"16h30"}]},
-    { heure:"16h35", artistes:[{nom:"HOLLOW JAN",style:"Screamo / Post-Rock",scene:"Massey Ferguscène",fin:"17h20"},{nom:"CANCER",style:"Death Metal",scene:"Supositor Stage",fin:"17h20"}]},
-    { heure:"17h25", artistes:[{nom:"ORDEN OGAN",style:"Power Metal",scene:"Dave Mustage",fin:"18h10"},{nom:"THE CASUALTIES",style:"Street Punk / Hardcore Punk",scene:"Bruce Dickinscene",fin:"18h10"}]},
-    { heure:"18h15", artistes:[{nom:"MÚR",style:"Progressive Metal / Post-Metal",scene:"Massey Ferguscène",fin:"19h05"},{nom:"GRAVE",style:"Death Metal",scene:"Supositor Stage",fin:"19h05"}]},
-    { heure:"19h10", artistes:[{nom:"LEPROUS",style:"Progressive Metal / Art Rock",scene:"Dave Mustage",fin:"20h00"},{nom:"LES 3 FROMAGES",style:"Pop / Rock Humoristique",scene:"Bruce Dickinscene",fin:"20h00"}]},
-    { heure:"20h05", artistes:[{nom:"SLIFT",style:"Psychedelic Rock / Space Rock",scene:"Massey Ferguscène",fin:"20h55"},{nom:"ANAAL NATHRAKH",style:"Industrial Black Metal / Grindcore",scene:"Supositor Stage",fin:"20h55"}]},
-    { heure:"21h00", artistes:[{nom:"EISBRECHER",style:"Metal Industriel",scene:"Dave Mustage",fin:"22h00"},{nom:"FROG LEAP",style:"Metal Covers / Heavy Rock",scene:"Bruce Dickinscene",fin:"22h00"}]},
-    { heure:"22h15", artistes:[{nom:"SVINKELS FAMILY & FRIENDS",style:"Hip-Hop Alternatif / Rap Punk",scene:"Massey Ferguscène",fin:"23h05"},{nom:"NEVERMORE",style:"Progressive Metal / Thrash Metal",scene:"Supositor Stage",fin:"23h05"}]},
-    { heure:"23h00", artistes:[{nom:"WITHIN TEMPTATION",style:"Symphonic Metal / Alternative Metal",scene:"Dave Mustage",fin:"00h10"},{nom:"STEVE'N'SEAGULLS",style:"Bluegrass / Folk Rock",scene:"Bruce Dickinscene",fin:"00h20",debut:"23h10"}]},
-  ],
-  "VENDREDI": [
-    { heure:"00h15", artistes:[{nom:"ALCEST",style:"Blackgaze / Post-Metal",scene:"Massey Ferguscène",fin:"01h15"},{nom:"DARKENED NOCTURN SLAUGHTERCULT",style:"Black Metal",scene:"Supositor Stage",fin:"01h15"}]},
-    { heure:"01h20", artistes:[{nom:"FILTH",style:"Hip-Hop Deathcore / Downtempo Deathcore",scene:"Dave Mustage",fin:"02h20"},{nom:"EIHWAR",style:"Nordic Folk / Viking Trance",scene:"Bruce Dickinscene",fin:"02h20"}]},
-    { heure:"12h45", artistes:[{nom:"ICE SEALED EYES",style:"Metalcore / Progressive Metalcore",scene:"Dave Mustage",fin:"13h25"},{nom:"NAWATHER",style:"Oriental Metal / Folk Metal",scene:"Bruce Dickinscene",fin:"13h25"}]},
-    { heure:"13h30", artistes:[{nom:"GRAVITY",style:"Metalcore / Alternative Metal",scene:"Massey Ferguscène",fin:"14h10"},{nom:"GUINEAPIG",style:"Goregrind / Grindcore",scene:"Supositor Stage",fin:"14h10"}]},
-    { heure:"14h15", artistes:[{nom:"CAGE FIGHT",style:"Hardcore / Heavy",scene:"Dave Mustage",fin:"14h55"},{nom:"VANSIND",style:"Folk Metal / Folk-Death Metal",scene:"Bruce Dickinscene",fin:"14h55"}]},
-    { heure:"15h00", artistes:[{nom:"URNE",style:"Sludge Metal / Post-Metal",scene:"Massey Ferguscène",fin:"15h40"},{nom:"SKAPHOS",style:"Blackened Death Metal",scene:"Supositor Stage",fin:"15h40"}]},
-    { heure:"15h45", artistes:[{nom:"HELLRIPPER",style:"Black/Speed Metal",scene:"Dave Mustage",fin:"16h30"},{nom:"STILLE VOLK",style:"Pagan Folk / Dark Folk",scene:"Bruce Dickinscene",fin:"16h30"}]},
-    { heure:"16h35", artistes:[{nom:"IOTUNN",style:"Progressive Metal / Melodic Death Metal",scene:"Massey Ferguscène",fin:"17h20"},{nom:"BÖLZER",style:"Blackened Death Metal / Avant-Garde Metal",scene:"Supositor Stage",fin:"17h20"}]},
-    { heure:"17h25", artistes:[{nom:"REVNOIR",style:"Metal",scene:"Dave Mustage",fin:"18h10"},{nom:"HRAFNGRIMR",style:"Nu Nordic / Dark Pagan",scene:"Bruce Dickinscene",fin:"18h10"}]},
-    { heure:"18h15", artistes:[{nom:"TEXTURES",style:"Metal Progressif",scene:"Massey Ferguscène",fin:"19h05"},{nom:"CORONER",style:"Technical Thrash Metal",scene:"Supositor Stage",fin:"19h05"}]},
-    { heure:"19h10", artistes:[{nom:"LORD OF THE LOST",style:"Gothic Metal / Industrial Rock",scene:"Dave Mustage",fin:"20h00"},{nom:"MIRACLE OF SOUND",style:"Alternative Rock / Folk Rock",scene:"Bruce Dickinscene",fin:"20h00"}]},
-    { heure:"20h05", artistes:[{nom:"SOEN",style:"Progressive Metal / Alternative Metal",scene:"Massey Ferguscène",fin:"20h55"},{nom:"UNLEASHED",style:"Death Metal",scene:"Supositor Stage",fin:"20h55"}]},
-    { heure:"21h00", artistes:[{nom:"MASS HYSTERIA",style:"Metal",scene:"Dave Mustage",fin:"22h00"},{nom:"VISIONS OF ATLANTIS",style:"Symphonic Metal / Power Metal",scene:"Bruce Dickinscene",fin:"22h00"}]},
-    { heure:"22h05", artistes:[{nom:"PARADISE LOST",style:"Gothic Metal / Doom Metal",scene:"Massey Ferguscène",fin:"23h05"},{nom:"EMPEROR",style:"Symphonic Black Metal",scene:"Supositor Stage",fin:"23h05"}]},
-    { heure:"23h00", artistes:[{nom:"SLAUGHTER TO PREVAIL",style:"Deathcore",scene:"Dave Mustage",fin:"00h10"},{nom:"MASTER BOOT RECORD",style:"Heavy Metal / Electro Synthé",scene:"Bruce Dickinscene",fin:"00h10"}]},
-  ],
+  "JEUDI": [],
+  "VENDREDI": [],
+  "SAMEDI": [],
+  "DIMANCHE": [],
 };
+const HORAIRES_DISPO = Object.values(donneesFestival).some(c=>c.length);
 
 /* ════ LINE-UP ANNONCÉ 2027 ════════════════════════════════ */
 const LINEUP_2027 = [
@@ -770,7 +730,7 @@ function renderLineup(){
   const tabs = [{jour:null,label:'Tous',groupes:tous}, ...LINEUP_2027];
   if(sub) sub.textContent = `Motocultor 2027 · ${tous.length} groupes confirmés · Programme à venir`;
   const html = `
-    <p style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:20px;">
+    <p style="font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:20px;">
       19 — 22 août 2027 · Premières annonces · Horaires et scènes à confirmer
     </p>
     <div class="lineup-days" role="group" aria-label="Filtrer par jour">
@@ -780,33 +740,34 @@ function renderLineup(){
       ${groupes.map(a=>`<span style="
         display:inline-block;padding:5px 12px;
         background:var(--surface);border:1px solid var(--border);border-radius:2px;
-        font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:1px;
+        font-family:var(--titre);font-size:17px;letter-spacing:.5px;
         color:var(--white);text-transform:uppercase;
-      ">${a.nom}<small class="lineup-style">${a.style}</small></span>`).join('')}
+      "><b class="lineup-nom">${a.nom}</b><small class="lineup-style">${a.style}</small></span>`).join('')}
     </div>
-    <p style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-top:24px;">
+    <p style="font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-top:24px;">
       ${jour ? `+ ${jour.aConfirmer} groupes à confirmer` : "Et bien d'autres à venir…"}
     </p>`;
   el.innerHTML = html;
 }
 
 /* ════ CONSTANTES ════════════════════════════════════ */
-const STORAGE_KEY    = 'RO:motocultor2026:v3';
-const JOURS_KEY      = 'RO:motocultor2026:jours';
-const INTERESSANTS_KEY='RO:motocultor2026:interessants';
+const STORAGE_KEY    = 'RO:motocultor2027:v3';
+const JOURS_KEY      = 'RO:motocultor2027:jours';
+const INTERESSANTS_KEY='RO:motocultor2027:interessants';
 let interessants={};
 function loadInteressants(){ try{ const r=JSON.parse(localStorage.getItem(INTERESSANTS_KEY)||'{}'); interessants={}; for(const k in r) interessants[k]=new Set(r[k]); }catch{ interessants={}; } }
 function saveInteressants(){ const o={}; for(const k in interessants) if(interessants[k].size) o[k]=[...interessants[k]]; try{ localStorage.setItem(INTERESSANTS_KEY,JSON.stringify(o)); }catch{} }
 function isInt(j,h,n){ return !!(interessants[`${j}|${h}`]?.has(n)); }
 function setInt(j,h,n,v){ const k=`${j}|${h}`; if(!interessants[k]) interessants[k]=new Set(); if(v) interessants[k].add(n); else interessants[k].delete(n); saveInteressants(); }
-const HOMESCREEN_KEY = 'RO:motocultor2026:homeScreen';
+const HOMESCREEN_KEY = 'RO:motocultor2027:homeScreen';
 const WATCHABLE    = 30;
 const ROLLOVER     = 8*60;
+const DEBUT_FESTIVAL = '2027-08-19T14:00:00+02:00'; // même heure que le compte à rebours du site officiel
 const JOURS_ORDRE  = ['JEUDI','VENDREDI','SAMEDI','DIMANCHE'];
-const JOURS_DATES  = {JEUDI:'2026-08-13',VENDREDI:'2026-08-14',SAMEDI:'2026-08-15',DIMANCHE:'2026-08-16'};
+const JOURS_DATES  = {JEUDI:'2027-08-19',VENDREDI:'2027-08-20',SAMEDI:'2027-08-21',DIMANCHE:'2027-08-22'};
 // Préfixe du code de partage — à changer pour chaque festival
-// Format : 3 lettres + 2 chiffres d'année, ex: "MTL26" pour Motocultor 2026
-const FESTIVAL_CODE = 'MTL26';
+// Format : 3 lettres + 2 chiffres d'année, ex: "MTL27" pour Motocultor 2027
+const FESTIVAL_CODE = 'MTL27';
 
 /* ════ UTILITAIRES ════════════════════════════════════ */
 function toMin(s){
@@ -858,6 +819,7 @@ let liveInterval=null;
 let currentScreen='';
 
 function goTo(screen){
+  if(!HORAIRES_DISPO&&(screen==='jours'||screen==='choix')) screen='lineup';
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById('screen-'+screen).classList.add('active');
   currentScreen=screen;
@@ -932,7 +894,9 @@ window.addEventListener('DOMContentLoaded',()=>{
 
   // Décision écran initial
   const savedJours=loadJours();
-  if(savedJours&&savedJours.length&&(hasAnySelection()||loadHomeScreen()==='lineup')){
+  if(!HORAIRES_DISPO){
+    goTo(loadHomeScreen()||'lineup');
+  } else if(savedJours&&savedJours.length&&(hasAnySelection()||loadHomeScreen()==='lineup')){
     joursChoisis=savedJours;
     goTo(loadHomeScreen()||'ro'); // → écran favori ou running order
   } else if(savedJours&&savedJours.length){
@@ -1195,6 +1159,10 @@ function updateProgress(jour){
 }
 
 /* ════ RUNNING ORDER ══════════════════════════════════ */
+function horairesAVenir(texte){
+  return `<div class="live-end"><strong>Horaires à venir</strong>${texte}
+    <div style="margin-top:24px"><button onclick="goTo('lineup')">Voir le line-up</button></div></div>`;
+}
 function getChoixJour(jour){
   const data=loadRaw(), result=[];
   (donneesFestival[jour]||[]).forEach(slot=>{
@@ -1216,6 +1184,11 @@ function getSlotConcurrents(jour,slotHeure,myNom){
 
 function renderRO(){
   const container=document.getElementById('ro-content'); container.innerHTML='';
+  document.querySelector('#screen-ro > .ro-actions').classList.toggle('hidden',!HORAIRES_DISPO);
+  if(!HORAIRES_DISPO){
+    container.innerHTML=horairesAVenir("Le Motocultor n'a pas encore publié le running order 2027.");
+    return;
+  }
   const scC={dave:'var(--scene-dave)',bruce:'var(--scene-bruce)',massey:'var(--scene-massey)',supo:'var(--scene-supo)'};
   joursChoisis.forEach(jour=>{
     if(!donneesFestival[jour]) return;
@@ -1223,7 +1196,7 @@ function renderRO(){
     const h=document.createElement('h2'); h.className='jour-titre'; h.textContent=jour; sec.appendChild(h);
     const items=getChoixJour(jour);
     if(!items.length){
-      const p=document.createElement('p'); p.style.cssText='color:var(--muted);font-family:Oswald,sans-serif;letter-spacing:1px;padding:8px 0;';
+      const p=document.createElement('p'); p.style.cssText='color:var(--muted);font-family:Barlow Condensed,sans-serif;letter-spacing:1px;padding:8px 0;';
       p.textContent='Aucun concert sélectionné pour ce jour.'; sec.appendChild(p); container.appendChild(sec); return;
     }
     const enriched=items.map((cur,idx)=>{
@@ -1253,17 +1226,17 @@ function renderRO(){
         const hasFlip=concurrents.length>0;
         tr.className='ro-concert-row';
         const cell=(h)=>{ const td=document.createElement('td'); td.innerHTML=h; return td; };
-        const timeTd=cell(`<span class="nowrap" style="font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:1px;color:var(--red)">${concert.debutStr}</span>`);
+        const timeTd=cell(`<span class="nowrap" style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;letter-spacing:1px;color:var(--accent)">${concert.debutStr}</span>`);
         timeTd.style.borderLeft=`3px solid ${scC[key]||'var(--border)'}`;
         tr.appendChild(timeTd);
         tr.appendChild(cell(`<span class="nowrap" style="color:var(--muted);font-size:11px">${concert.finStr}</span>`));
-        tr.appendChild(cell(concert.nom+(hasFlip?`<span style="float:right;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:2px;color:var(--muted);opacity:.45">▼</span>`:'')));
+        tr.appendChild(cell(concert.nom+(hasFlip?`<span style="float:right;font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2px;color:var(--muted);opacity:.45">▼</span>`:'')));
         tr.appendChild(cell(`<span class="scene-pill ${key}">${sl(concert.scene)}</span>`));
         tr.appendChild(cell(`<span style="color:var(--muted);font-size:12px">${concert.style||'—'}</span>`));
         tbl.appendChild(tr);
         if(hasFlip){
           const dr=document.createElement('tr'); dr.className='ro-detail-row';
-          const dtd=document.createElement('td'); dtd.colSpan=5; dtd.style.cssText='padding:0;border:none;border-bottom:1px solid #231f1f;';
+          const dtd=document.createElement('td'); dtd.colSpan=5; dtd.style.cssText='padding:0;border:none;border-bottom:1px solid #4b3c23;';
           concurrents.forEach(c=>{
             const ck=sk(c.scene);
             const item=document.createElement('div'); item.className='ro-detail-item';
@@ -1278,8 +1251,8 @@ function renderRO(){
       } else {
         tr.style.opacity='.4';
         const td=document.createElement('td'); td.colSpan=5;
-        td.style.cssText='border:none;border-bottom:1px solid #231f1f;padding:6px 10px;font-family:Oswald,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);';
-        td.innerHTML=`<span class="nowrap" style="color:var(--red);font-family:'Bebas Neue',sans-serif;font-size:16px;margin-right:10px;">${slot.heure}</span>Pause`;
+        td.style.cssText='border:none;border-bottom:1px solid #4b3c23;padding:6px 10px;font-family:Barlow Condensed,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);';
+        td.innerHTML=`<span class="nowrap" style="color:var(--accent);font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;margin-right:10px;">${slot.heure}</span>Pause`;
         tr.appendChild(td); tbl.appendChild(tr);
       }
     });
@@ -1328,7 +1301,7 @@ async function genererPDF(){
       slices.forEach(([y,h],i)=>{
         if(!firstPage) doc.addPage(); firstPage=false;
         // Titre natif jsPDF — net et lisible
-        doc.setFillColor(200,22,30); doc.rect(m,m,4,22,'F');
+        doc.setFillColor(212,55,36); doc.rect(m,m,4,22,'F');
         doc.setFont('helvetica','bold'); doc.setFontSize(22); doc.setTextColor(20,20,20);
         doc.text(dayTitle,m+10,m+16);
         if(slices.length>1){ doc.setFontSize(9);doc.setFont('helvetica','normal');doc.setTextColor(120,100,100);doc.text(`page ${i+1}/${slices.length}`,pW-m,m+16,{align:'right'}); }
@@ -1338,7 +1311,7 @@ async function genererPDF(){
         doc.addImage(img,'JPEG',m,m+titleZone,cW-10,Math.min(h*((cW-10)/cv.width),cH-titleZone));
       });
     }
-    doc.save('RunningOrder-Motocultor2026.pdf');
+    doc.save('RunningOrder-Motocultor2027.pdf');
   }catch(err){console.error(err);alert('PDF échoué.');}
   finally{document.body.classList.remove('pdf-mode');}
 }
@@ -1349,7 +1322,7 @@ async function genererPDF(){
    Persistance : _ls clé AMIS_KEY
    Couleurs : palette de 8 teintes distinctes
 ════════════════════════════════════════════════════ */
-const AMIS_KEY = 'RO:motocultor2026:amisB';
+const AMIS_KEY = 'RO:motocultor2027:amisB';
 const AMI_COLORS = [
   {bg:'rgba(26,111,190,.15)',border:'#1a6fbe',text:'#6aaff0'},
   {bg:'rgba(155,63,200,.15)',border:'#9b3fc8',text:'#c97ef0'},
@@ -1380,7 +1353,7 @@ function saveAmis(){
 }
 
 /* ════ CODES DE PARTAGE COMPACTS ══════════════════════
-   Format : MTL26-JJJJ-VVVV-SSSS-DDDD
+   Format : MTL27-JJJJ-VVVV-SSSS-DDDD
    Chaque caractère = un créneau (ordre chronologique)
    0 = Aucun, 1 = artiste 1, 2 = artiste 2 … 9 = artiste 9
    Les créneaux sont triés exactement comme buildChoixUI
@@ -1504,6 +1477,12 @@ window.renderCompareDay = renderCompareDay;
 
 /* ── Rendu principal de l'écran partage ─────────────── */
 function renderShare(){
+  document.getElementById('shareVide').classList.toggle('hidden',HORAIRES_DISPO);
+  document.getElementById('shareTools').classList.toggle('hidden',!HORAIRES_DISPO);
+  if(!HORAIRES_DISPO){
+    document.getElementById('shareVide').innerHTML=horairesAVenir('Tu pourras partager ta sélection quand les horaires seront connus.');
+    return;
+  }
   // Ne PAS appeler loadAmis() ici — les données sont déjà dans amis[]
   // loadAmis() n'est appelé qu'au démarrage (DOMContentLoaded)
 
@@ -1586,14 +1565,14 @@ function renderCompareDay(jour){
   // Légende
   html+=`<div class="compare-legend">
     <div class="compare-legend-item"><span class="compare-legend-dot" style="background:rgba(42,158,90,.4)"></span>Même artiste</div>
-    <div class="compare-legend-item"><span class="compare-legend-dot" style="background:rgba(200,22,30,.3)"></span>Pas ensemble</div>
+    <div class="compare-legend-item"><span class="compare-legend-dot" style="background:rgba(212,55,36,.5)"></span>Pas ensemble</div>
     <div class="compare-legend-item"><span class="compare-legend-dot" style="background:rgba(255,255,255,0.06)"></span>Pause ensemble</div>
   </div>`;
 
   // Tableau
   html+=`<table class="compare-table"><thead><tr>
     <th>Heure</th>
-    <th style="color:#f0ebe4">Moi</th>`;
+    <th style="color:#ffe4a9">Moi</th>`;
   amisFiltres.forEach(ami=>{
     html+=`<th style="color:${ami.couleur.text}">${ami.nom}</th>`;
   });
@@ -1650,7 +1629,7 @@ function renderCompareDay(jour){
       <div class="compare-stat-lbl">Pause ens.</div>
     </div>
     <div class="compare-stat">
-      <div class="compare-stat-num" style="color:var(--red)">${nbSolo}</div>
+      <div class="compare-stat-num" style="color:var(--accent)">${nbSolo}</div>
       <div class="compare-stat-lbl">Solo</div>
     </div>
     <div class="compare-stat">
@@ -1721,18 +1700,12 @@ function getNowContext(){
   return null;
 }
 
-function joursCalendaires(){
-  const auj = new Date(); const aujDate = new Date(auj.getFullYear(),auj.getMonth(),auj.getDate());
-  const fest = new Date(2026,7,13);
-  return Math.max(0, Math.round((fest-aujDate)/86400000));
-}
-
 function renderCountdown(){
-  const target=new Date('2026-08-13T15:00:00');
+  const target=new Date(DEBUT_FESTIVAL);
   const diff=target-new Date();
   if(diff<=0) return null;
   const totalSec=Math.floor(diff/1000);
-  const j=joursCalendaires(),h=Math.floor((totalSec%86400)/3600);
+  const j=Math.floor(totalSec/86400),h=Math.floor((totalSec%86400)/3600);
   const mn=Math.floor((totalSec%3600)/60),s=totalSec%60;
   return `<div class="live-countdown-wrap">
     <div class="live-countdown-label">Le festival commence dans</div>
@@ -1749,11 +1722,11 @@ function renderCountdown(){
 }
 
 function tickCountdown(){
-  const diff=new Date('2026-08-13T15:00:00')-new Date();
+  const diff=new Date(DEBUT_FESTIVAL)-new Date();
   if(diff<=0){ renderLive(); return; }
   const totalSec=Math.floor(diff/1000);
   const set=(id,v)=>{ const el=document.getElementById(id); if(el) el.textContent=String(v).padStart(2,'0'); };
-  set('cd-j',joursCalendaires());
+  set('cd-j',Math.floor(totalSec/86400));
   set('cd-h',Math.floor((totalSec%86400)/3600));
   set('cd-m',Math.floor((totalSec%3600)/60));
   set('cd-s',totalSec%60);
@@ -1791,6 +1764,7 @@ function renderLive(){
     const html=renderCountdown();
     if(html){ content.innerHTML=html; return; }
   }
+  if(!HORAIRES_DISPO){ content.innerHTML=horairesAVenir("Le Motocultor n'a pas encore publié le running order 2027."); return; }
   if(!hasAnySelection()){
     content.innerHTML=`<div class="live-end"><strong>Aucun choix enregistré</strong>Retourne sur ta running order et sélectionne tes concerts d'abord.</div>`;
     return;
@@ -1805,7 +1779,7 @@ function renderLive(){
   }
   const enCours=choix.find(c=>nowMin>=c.start&&nowMin<c.end);
   const suivants=choix.filter(c=>c.start>nowMin).slice(0,4);
-  let html=`<div style="text-align:center;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:20px;">${jour} · Motocultor 2026</div>`;
+  let html=`<div style="text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:20px;">${jour} · Motocultor 2027</div>`;
   if(enCours){
     const pct=Math.min(100,(nowMin-enCours.start)/dur([enCours.start,enCours.end])*100).toFixed(1);
     const rem=Math.ceil(enCours.end-nowMin);
@@ -1839,7 +1813,7 @@ function renderLive(){
 </div>`;
       });
       html+=`<div class="ro-flip-card" onclick="this.classList.toggle('flipped')"><div class="ro-flip-inner">
-        <div class="ro-flip-front" style="border:1px solid var(--border);border-top:4px solid var(--red);border-radius:4px;padding:20px 24px 18px;background:var(--surface);box-shadow:0 8px 40px rgba(0,0,0,.5);margin-bottom:0">${frontInner}</div>
+        <div class="ro-flip-front" style="border:1px solid var(--border);border-top:4px solid var(--accent);border-radius:4px;padding:20px 24px 18px;background:var(--surface);box-shadow:0 8px 40px rgba(0,0,0,.5);margin-bottom:0">${frontInner}</div>
         <div class="ro-flip-back" style="border-radius:4px;border-top:4px solid rgba(130,90,210,.6);padding:20px 24px 18px">${backHtml}</div>
       </div></div>`;
     } else {
