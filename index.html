@@ -180,6 +180,10 @@ button:active{transform:translateY(1px);}
 .choix-day-tab{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);background:transparent;padding:4px 16px;border-radius:2px;cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s,background .15s;flex-shrink:0;display:flex;align-items:center;gap:6px;}
 .choix-day-tab.active{color:var(--red);border-color:var(--red);background:rgba(200,22,30,.08);}
 .choix-day-tab:not(.active):hover{color:var(--white);border-color:var(--white);}
+.lineup-days{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;}
+.lineup-day{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:8px 12px;background:none;border:1px solid var(--border);border-radius:2px;color:var(--muted);cursor:pointer;}
+.lineup-day small{font-size:10px;opacity:.7;}
+.lineup-day.active{color:var(--white);border-color:var(--red);background:var(--red);}
 .tab-del{font-size:15px;opacity:.55;line-height:1;margin-left:2px;transition:opacity .15s;}
 .tab-del:hover{opacity:1;}
 /* ── JOUR RÉDUCTIBLE ─────────────────────────────── */
@@ -662,35 +666,52 @@ const donneesFestival = {
 
 /* ════ LINE-UP ANNONCÉ 2027 ════════════════════════════════ */
 const LINEUP_2027 = [
-  "1914","Agnostic Front","Agriculture","Alestorm","And So I Watch You From Afar",
-  "Any Given Day","Atreyu","Aurore","Avatar","Blackwater Holylight",
-  "Cavalera Chaos A.D.","Conan","Dark Funeral","Deûle","DevilDriver",
-  "Dirty Sound Magnet","Eluveitie","Equilibrium","Flotsam & Jetsam",
-  "Get The Shot","Gloryhammer","Glowsun","Godsleep","Gogol Bordello","Gorod",
-  "Grima","Halestorm","Heavy Lungs","Helloween","Holy Fawn","Houle",
-  "Hypocrisy","I Am Morbid","Igorrr","John Bush celebrating the songs of Anthrax, 1993-2003",
-  "Kanonenfieber","Kanine","Katatonia","Killus","Les Bâtards du Roi",
-  "Les Chants de Nihil","Les Garçons Bouchers","Lion's Law","Madball",
-  "Make Them Suffer","Malevolence","Marduk","Mourir","Mucky Pup",
-  "My Sleeping Karma","Nile","Non Est Deus","Novelists","Peelingflesh","Prong",
-  "Rhapsody of Fire","Russian Circles","Sadness","Saxon","Secret Chiefs 3",
-  "Shadow of Intent","Slomosa","Sons of Arrakis","Spitting Glass","Split",
-  "Suicidal Angels","Sun","Sunborn","Supersobre","Sventevith","Sylosis",
-  "The Acacia Strain","The Browning","The HU","The Ocean","The Prestige",
-  "The Rumjacks","Turbonegro","VCTMS","Villagers of Ioannina City","Wind Rose",
-  "Witchorious",
+  { jour:"JEUDI", label:"Jeudi 19", aConfirmer:5, groupes:[
+    "Agriculture", "Blackwater Holylight", "Cavalera Chaos A.D.", "DevilDriver",
+    "Eluveitie", "Glowsun", "Grima", "Heavy Lungs", "Holy Fawn", "Make Them Suffer",
+    "Shadow of Intent", "Slomosa", "Sventevith", "The HU", "Villagers of Ioannina City",
+  ]},
+  { jour:"VENDREDI", label:"Vendredi 20", aConfirmer:11, groupes:[
+    "1914", "And So I Watch You From Afar", "Avatar", "Deûle", "Equilibrium",
+    "Gogol Bordello", "I Am Morbid", "Les Chants de Nihil", "Madball", "Marduk", "Nile",
+    "Rhapsody of Fire", "Russian Circles", "Saxon", "The Browning", "The Ocean",
+    "The Prestige", "The Rumjacks", "VCTMS",
+  ]},
+  { jour:"SAMEDI", label:"Samedi 21", aConfirmer:5, groupes:[
+    "Agnostic Front", "Alestorm", "Aurore", "Dark Funeral", "Get The Shot", "Gloryhammer",
+    "Gorod", "Igorrr", "John Bush celebrating the songs of Anthrax, 1993-2003",
+    "Kanonenfieber", "Kanine", "Katatonia", "Killus", "Les Garçons Bouchers", "Lion's Law",
+    "Mucky Pup", "Non Est Deus", "Prong", "Spitting Glass", "Split", "Sun", "Supersobre",
+    "Sylosis", "The Acacia Strain", "Turbonegro",
+  ]},
+  { jour:"DIMANCHE", label:"Dimanche 22", aConfirmer:8, groupes:[
+    "Any Given Day", "Atreyu", "Conan", "Dirty Sound Magnet", "Flotsam & Jetsam",
+    "Godsleep", "Halestorm", "Helloween", "Houle", "Hypocrisy", "Les Bâtards du Roi",
+    "Malevolence", "Mourir", "My Sleeping Karma", "Novelists", "Peelingflesh", "Sadness",
+    "Secret Chiefs 3", "Sons of Arrakis", "Suicidal Angels", "Sunborn", "Wind Rose",
+    "Witchorious",
+  ]},
 ];
+let lineupJour = null; // null = tous les jours
+function setLineupJour(j){ lineupJour=j; renderLineup(); }
 
 function renderLineup(){
   const el = document.getElementById('lineup-content');
   const sub = document.getElementById('lineup-sub');
-  if(sub) sub.textContent = `Motocultor 2027 · ${LINEUP_2027.length} groupes confirmés · Programme à venir`;
+  const tous = LINEUP_2027.flatMap(d=>d.groupes).sort((a,b)=>a.localeCompare(b,'fr'));
+  const jour = LINEUP_2027.find(d=>d.jour===lineupJour);
+  const groupes = jour ? jour.groupes : tous;
+  const tabs = [{jour:null,label:'Tous',groupes:tous}, ...LINEUP_2027];
+  if(sub) sub.textContent = `Motocultor 2027 · ${tous.length} groupes confirmés · Programme à venir`;
   const html = `
     <p style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:20px;">
       19 — 22 août 2027 · Premières annonces · Horaires et scènes à confirmer
     </p>
+    <div class="lineup-days" role="group" aria-label="Filtrer par jour">
+      ${tabs.map(d=>`<button type="button" class="lineup-day${d.jour===lineupJour?' active':''}" aria-pressed="${d.jour===lineupJour}" onclick="setLineupJour(${d.jour?`'${d.jour}'`:'null'})">${d.label} <small>${d.groupes.length}</small></button>`).join('')}
+    </div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;">
-      ${LINEUP_2027.map(n=>`<span style="
+      ${groupes.map(n=>`<span style="
         display:inline-block;padding:5px 12px;
         background:var(--surface);border:1px solid var(--border);border-radius:2px;
         font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:1px;
@@ -698,7 +719,7 @@ function renderLineup(){
       ">${n}</span>`).join('')}
     </div>
     <p style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-top:24px;">
-      Et bien d'autres à venir…
+      ${jour ? `+ ${jour.aConfirmer} groupes à confirmer` : "Et bien d'autres à venir…"}
     </p>`;
   el.innerHTML = html;
 }
