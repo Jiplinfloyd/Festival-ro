@@ -718,22 +718,43 @@ const LINEUP_2027 = [
 let lineupJour = null; // null = tous les jours
 function setLineupJour(j){ lineupJour=j; renderLineup(); }
 
-// Familles du filtre par style, déduites du texte "style" de chaque groupe.
-// Un groupe peut être dans plusieurs familles ; sans famille reconnue, il va dans « Autres ».
-const FAMILLES_STYLE = [
+// Genres du filtre par style, déduits du texte "style" de chaque groupe (variantes comprises :
+// « Melodic Death Metal » compte dans Death Metal). Un groupe peut avoir plusieurs genres ;
+// si aucun n'est reconnu, il va dans « Autres ». La liste est triée à l'affichage.
+const GENRES_STYLE = [
+  ["Alternative", /alternati|nu-alt|brutal pop/i],
   ["Black Metal", /black metal|metal noir|blackgaze|blackened/i],
+  ["Chanson", /chanson/i],
   ["Death Metal", /death metal/i],
-  ["Metalcore / Deathcore", /metalcore|deathcore|electronicore/i],
-  ["Hardcore / Punk", /(^|[^a-z])hardcore|punk|oi!|crossover/i],
-  ["Thrash / Groove", /thrash|groove/i],
-  ["Heavy / Power", /heavy metal|power metal|hard rock|symphonic metal/i],
-  ["Folk / Festif", /folk|pirate|dwarven|hunnu|celtic|gypsy|chanson/i],
-  ["Doom / Stoner / Psyché", /doom|stoner|psych|sludge|tundra|sci-fi/i],
-  ["Post / Prog", /post-(rock|metal|black)|progressi|math rock|shoegaze|blackgaze|dark metal/i],
-  ["Alternatif / Indus / Expé", /alternati|nu metal|nu-alt|industri|avant-garde|experimental|noise|breakcore|brutal pop|grunge|instrumental/i],
+  ["Deathcore", /deathcore|electronicore/i],
+  ["Doom Metal", /doom/i],
+  ["Experimental", /experimental|avant-garde|breakcore/i],
+  ["Folk", /folk|pirate|dwarven|hunnu|celtic|gypsy/i],
+  ["Groove Metal", /groove/i],
+  ["Grunge", /grunge/i],
+  ["Hard Rock", /hard rock/i],
+  ["Hardcore", /(^|[^a-z])hardcore|crossover/i],
+  ["Heavy Metal", /heavy metal/i],
+  ["Math Rock", /math rock/i],
+  ["Metal Industriel", /industri/i],
+  ["Metalcore", /metalcore/i],
+  ["Noise Rock", /noise/i],
+  ["Nu Metal", /nu metal/i],
+  ["Post-Metal", /post-(metal|black)/i],
+  ["Post-Punk", /post-punk/i],
+  ["Post-Rock", /post-rock/i],
+  ["Power Metal", /power metal/i],
+  ["Progressive", /progressi/i],
+  ["Psychedelic", /psych/i],
+  ["Punk", /(^|[^-])punk|oi!/i],
+  ["Shoegaze", /shoegaze|blackgaze/i],
+  ["Sludge Metal", /sludge/i],
+  ["Stoner Rock", /stoner/i],
+  ["Symphonic", /symphoni/i],
+  ["Thrash Metal", /thrash/i],
 ];
 let lineupStyle = ''; // '' = tous les styles
-function famillesDe(g){ const f=FAMILLES_STYLE.filter(([,re])=>re.test(g.style)).map(([n])=>n); return f.length?f:['Autres']; }
+function genresDe(g){ const f=GENRES_STYLE.filter(([,re])=>re.test(g.style)).map(([n])=>n); return f.length?f:['Autres']; }
 function setLineupStyle(f){ lineupStyle=f; renderLineup(); document.getElementById('lineup-style-select').focus(); }
 
 function renderLineup(){
@@ -742,11 +763,11 @@ function renderLineup(){
   const tous = LINEUP_2027.flatMap(d=>d.groupes).sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));
   const jour = LINEUP_2027.find(d=>d.jour===lineupJour);
   const duJour = jour ? jour.groupes : tous;
-  const duStyle = g => !lineupStyle || famillesDe(g).includes(lineupStyle);
+  const duStyle = g => !lineupStyle || genresDe(g).includes(lineupStyle);
   const groupes = duJour.filter(duStyle);
-  const familles = [...FAMILLES_STYLE.map(([n])=>n),'Autres']
-    .filter(f=>tous.some(g=>famillesDe(g).includes(f)))
-    .map(f=>({nom:f,nb:duJour.filter(g=>famillesDe(g).includes(f)).length}));
+  const genres = [...GENRES_STYLE.map(([n])=>n).sort((a,b)=>a.localeCompare(b,'fr')),'Autres']
+    .filter(f=>tous.some(g=>genresDe(g).includes(f)))
+    .map(f=>({nom:f,nb:duJour.filter(g=>genresDe(g).includes(f)).length}));
   const tabs = [{jour:null,label:'Tous',groupes:tous}, ...LINEUP_2027];
   if(sub) sub.textContent = `Motocultor 2027 · ${tous.length} groupes confirmés · Programme à venir`;
   const html = `
@@ -758,7 +779,7 @@ function renderLineup(){
     </div>
     <select id="lineup-style-select" class="lineup-select${lineupStyle?' active':''}" aria-label="Filtrer par style" onchange="setLineupStyle(this.value)">
       <option value="">Tous les styles</option>
-      ${familles.map(f=>`<option value="${f.nom}"${f.nom===lineupStyle?' selected':''}${f.nb||f.nom===lineupStyle?'':' disabled'}>${f.nom} (${f.nb})</option>`).join('')}
+      ${genres.map(f=>`<option value="${f.nom}"${f.nom===lineupStyle?' selected':''}${f.nb||f.nom===lineupStyle?'':' disabled'}>${f.nom} (${f.nb})</option>`).join('')}
     </select>
     <div style="display:flex;flex-wrap:wrap;gap:8px;">
       ${groupes.map(a=>`<span style="
